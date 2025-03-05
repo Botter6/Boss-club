@@ -1,0 +1,46 @@
+server:
+  port: 3010
+spring:
+  datasource:
+    username: root
+    password: lMSZtkKgUvB07Ksl1Q8uGsLeCMYJu0ne6K1qfGd4lLHFUp2p+rsZCSpVR5HrcryO2XLp8qHir0pyoUb3Hb0zMQ==
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://1.95.204.246:3306/bt_club?serverTimezone=CST&userUnicode=true&characterEncoding=utf8&useSSL=true
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+
+      initial-size: 20
+      min-idle: 20
+      connect-properties:
+        config.decrypt: true
+        config.decrypt.key: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBALN8EkD+Chdcv5YFbu4ZOWDLwUCcUQ0VZ7/m1Y0Cnea+JtM+X9OqLjqDgJ6cbsZ2u1mIyrnOJ8kHa+YTYax376cCAwEAAQ==
+      max-active: 100
+      max-wait: 60000
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: admin
+      filter:
+        stat:
+          enabled: true
+          slow-sql-millis: 2000
+          log-slow-sql: true
+        wall:
+          enabled: true
+        config:
+          enabled: true
+
+
+
+mybatis:
+  mapper-locations:
+#                    -classpath:cn/botter/subject/infra/basic/mapper/*.xml
+#                    -classpath*:**/*.xml
+    classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+logging:
+  config: classpath:log4j2-spring.xml
