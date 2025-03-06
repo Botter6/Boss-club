@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="bt-club-oss" />
+        <module name="bt-club-subject-application-job" />
+        <module name="bt-club-subject-domain" />
+        <module name="bt-club-subject-application-controller" />
+        <module name="bt-club-subject-common" />
+        <module name="bt-club-subject-starter" />
+        <module name="bt-club-subject-application-mq" />
+        <module name="bt-club-subject-api" />
+        <module name="bt-club-subject-infra" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="bt-club-oss" target="1.5" />
+      <module name="bt-club-subject" target="1.5" />
+      <module name="bt-club-subject-api" target="1.5" />
+      <module name="bt-club-subject-application" target="1.8" />
+      <module name="bt-club-subject-application-controller" target="8" />
+      <module name="bt-club-subject-application-job" target="1.8" />
+      <module name="bt-club-subject-application-mq" target="1.8" />
+      <module name="bt-club-subject-common" target="1.8" />
+      <module name="bt-club-subject-domain" target="8" />
+      <module name="bt-club-subject-infra" target="1.8" />
+      <module name="bt-club-subject-starter" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

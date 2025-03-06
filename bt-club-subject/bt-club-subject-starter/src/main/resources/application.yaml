@@ -35,9 +35,8 @@ spring:
 
 mybatis:
   mapper-locations:
-#                    -classpath:cn/botter/subject/infra/basic/mapper/*.xml
-#                    -classpath*:**/*.xml
-    classpath:mapper/*.xml
+    -classpath:cn/botter/subject/infra/basic/mapper/*.xml
+    -classpath*:**/*.xml
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 

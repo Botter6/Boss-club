@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-controller/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-controller/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-job/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-job/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-mq/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-mq/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-domain/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-domain/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-starter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-starter/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

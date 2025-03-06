@@ -66,7 +66,7 @@ public class SubjectCategoryController {
             }
             return Result.OK(subjectCategoryDTOList);
         }catch (Exception e){
-            System.out.println("nmsl");
+            System.out.println("1111");
             log.error("SubjectCategoryController.queryPrimaryCategory.error:{}",e.getMessage(),e);
             return Result.FAILED("查询失败");
         }
