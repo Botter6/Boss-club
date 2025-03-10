@@ -1,0 +1,7 @@
+cn\botter\subject\common\enums\ResultCodeEnum.class
+cn\botter\subject\common\enums\IsDeletedEnum.class
+cn\botter\subject\common\entity\Result.class
+cn\botter\subject\common\enums\CategoryTypeEnum.class
+cn\botter\subject\common\entity\PageResult.class
+cn\botter\subject\common\entity\PageInfo.class
+cn\botter\subject\common\enums\SubjectInfoTypeEnum.class
