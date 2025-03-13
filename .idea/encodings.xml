@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-domain/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-domain/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-infra/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-infra/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-starter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-starter/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/bt-club-oss/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/bt-club-oss/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-controller/src/main/java" charset="UTF-8" />

@@ -8,9 +8,9 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication
 @ComponentScan("cn.botter")
 @MapperScan(basePackages = {"cn.botter.**.mapper"})
-public class ApplicationStarter {
+public class SubjectStarter {
 
     public static void main(String[] args) {
-        SpringApplication.run(ApplicationStarter.class,args);
+        SpringApplication.run(SubjectStarter.class,args);
     }
 }
