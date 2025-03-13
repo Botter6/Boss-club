@@ -8,8 +8,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-06T00:12:28+0800",
-    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0 (Oracle Corporation)"
+    date = "2025-03-12T19:11:32+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectLabelConverterImpl implements SubjectLabelConverter {
 
@@ -24,6 +24,7 @@ public class SubjectLabelConverterImpl implements SubjectLabelConverter {
         subjectLabel.setId( subjectLabelBO.getId() );
         subjectLabel.setLabelName( subjectLabelBO.getLabelName() );
         subjectLabel.setSortNum( subjectLabelBO.getSortNum() );
+        subjectLabel.setCategoryId( subjectLabelBO.getCategoryId() );
 
         return subjectLabel;
     }
@@ -42,6 +43,20 @@ public class SubjectLabelConverterImpl implements SubjectLabelConverter {
         return list;
     }
 
+    @Override
+    public List<SubjectLabelBO> convertLabelToBoList(List<SubjectLabel> result) {
+        if ( result == null ) {
+            return null;
+        }
+
+        List<SubjectLabelBO> list = new ArrayList<SubjectLabelBO>( result.size() );
+        for ( SubjectLabel subjectLabel : result ) {
+            list.add( subjectLabelToSubjectLabelBO( subjectLabel ) );
+        }
+
+        return list;
+    }
+
     protected SubjectLabelBO subjectLabelToSubjectLabelBO(SubjectLabel subjectLabel) {
         if ( subjectLabel == null ) {
             return null;
@@ -52,6 +67,7 @@ public class SubjectLabelConverterImpl implements SubjectLabelConverter {
         subjectLabelBO.setId( subjectLabel.getId() );
         subjectLabelBO.setLabelName( subjectLabel.getLabelName() );
         subjectLabelBO.setSortNum( subjectLabel.getSortNum() );
+        subjectLabelBO.setCategoryId( subjectLabel.getCategoryId() );
 
         return subjectLabelBO;
     }

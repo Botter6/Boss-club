@@ -70,4 +70,10 @@ public class SubjectLabelServiceImpl implements SubjectLabelService {
     public List<SubjectLabel> batchQueryById(List<Integer> labelIdList) {
         return this.subjectLabelDao.batchQueryById(labelIdList);
     }
+
+    @Override
+    public List<SubjectLabel> queryCondition(SubjectLabel subjectLabel) {
+        return this.subjectLabelDao.queryAllByLimit(subjectLabel);
+
+    }
 }

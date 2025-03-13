@@ -1,11 +1,14 @@
 package cn.botter.subject.domain.service.impl;
 
+import cn.botter.subject.common.enums.CategoryTypeEnum;
 import cn.botter.subject.common.enums.IsDeletedEnum;
 import cn.botter.subject.domain.convert.SubjectLabelConverter;
 import cn.botter.subject.domain.entity.SubjectLabelBO;
 import cn.botter.subject.domain.service.SubjectDomainLabelService;
+import cn.botter.subject.infra.basic.entity.SubjectCategory;
 import cn.botter.subject.infra.basic.entity.SubjectLabel;
 import cn.botter.subject.infra.basic.entity.SubjectMapping;
+import cn.botter.subject.infra.basic.service.SubjectCategoryService;
 import cn.botter.subject.infra.basic.service.SubjectLabelService;
 import cn.botter.subject.infra.basic.service.SubjectMappingService;
 import com.alibaba.fastjson.JSON;
@@ -27,6 +30,8 @@ public class SubjectDomainLabelServiceImpl implements SubjectDomainLabelService 
     private SubjectLabelService subjectLabelService;
     @Resource
     private SubjectMappingService subjectMappingService;
+    @Resource
+    private SubjectCategoryService subjectCategoryService;
     @Override
     public Boolean add(SubjectLabelBO subjectLabelBO) {
         if (log.isInfoEnabled()){
@@ -60,6 +65,19 @@ public class SubjectDomainLabelServiceImpl implements SubjectDomainLabelService 
 
     @Override
     public List<SubjectLabelBO> queryLabelByCategoryId(SubjectLabelBO subjectLabelBO) {
+        /**
+         * 优化功能：
+         *
+         */
+        SubjectCategory subjectCategory = subjectCategoryService.queryById(subjectLabelBO.getCategoryId());
+        if (subjectCategory.getCategoryType() == CategoryTypeEnum.BIG_TYPE.getCode()){
+            SubjectLabel subjectLabel = new SubjectLabel();
+            subjectLabel.setCategoryId(subjectCategory.getId());
+            List<SubjectLabel> result = subjectLabelService.queryCondition(subjectLabel);
+            List<SubjectLabelBO> res = SubjectLabelConverter.INSTANCE.convertLabelToBoList(result);
+            return res;
+        }
+
         Integer categoryId = subjectLabelBO.getCategoryId();
         SubjectMapping subjectMapping = new SubjectMapping();
         subjectMapping.setCategoryId(categoryId);

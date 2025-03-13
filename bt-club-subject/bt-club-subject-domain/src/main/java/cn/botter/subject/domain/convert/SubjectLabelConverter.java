@@ -21,4 +21,6 @@ public interface SubjectLabelConverter {
 
 
     List<SubjectLabelBO> convertBoToLabelList(List<SubjectLabel> LabelList);
+
+    List<SubjectLabelBO> convertLabelToBoList(List<SubjectLabel> result);
 }

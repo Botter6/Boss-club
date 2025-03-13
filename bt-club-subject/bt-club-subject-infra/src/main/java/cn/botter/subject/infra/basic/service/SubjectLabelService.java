@@ -47,4 +47,6 @@ public interface SubjectLabelService {
     Boolean deleteById(Integer id);
 
     List<SubjectLabel> batchQueryById(List<Integer> labelIdList);
+
+    List<SubjectLabel> queryCondition(SubjectLabel subjectLabel);
 }

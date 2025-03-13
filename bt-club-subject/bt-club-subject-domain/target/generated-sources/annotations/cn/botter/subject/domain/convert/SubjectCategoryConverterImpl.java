@@ -8,8 +8,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-06T00:12:29+0800",
-    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0 (Oracle Corporation)"
+    date = "2025-03-11T11:11:46+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectCategoryConverterImpl implements SubjectCategoryConverter {
 

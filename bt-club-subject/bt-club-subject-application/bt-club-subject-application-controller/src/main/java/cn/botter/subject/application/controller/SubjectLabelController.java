@@ -34,7 +34,6 @@ public class SubjectLabelController {
         try {
             if (log.isInfoEnabled()){
                 log.info("SubjectLabelController.add.dto:{}", JSON.toJSONString(subjectLabelDTO));
-
             }
             Preconditions.checkNotNull(subjectLabelDTO.getLabelName(),"标签名称不能为空");
             SubjectLabelBO subjectLabelBO  = SubjectLabelDTOConverter.INSTANCE.convertDtoToBo(subjectLabelDTO);
@@ -47,6 +46,11 @@ public class SubjectLabelController {
 
     }
 
+    /**
+     * 更新/修改标签功能
+     * @param subjectLabelDTO
+     * @return
+     */
     @PostMapping("/update")
     public Result<Boolean> update(@RequestBody SubjectLabelDTO subjectLabelDTO){
         try {
@@ -66,6 +70,11 @@ public class SubjectLabelController {
 
     }
 
+    /**
+     * 删除标签
+     * @param subjectLabelDTO
+     * @return
+     */
     @PostMapping("/delete")
     public Result<Boolean> delete(@RequestBody SubjectLabelDTO subjectLabelDTO){
         try {

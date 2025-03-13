@@ -25,7 +25,9 @@ public class SubjectLabelBO implements Serializable {
      * 排序权重
      */
     private Integer sortNum;
-
+    /**
+     * 分类id
+     */
     private Integer categoryId;
 }
 

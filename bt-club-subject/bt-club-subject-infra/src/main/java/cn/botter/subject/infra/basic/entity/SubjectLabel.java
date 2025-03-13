@@ -27,6 +27,10 @@ public class SubjectLabel implements Serializable {
      */
     private Integer sortNum;
     /**
+     * 分类id
+     */
+    private Integer categoryId;
+    /**
      * 创建人
      */
     private String createBy;

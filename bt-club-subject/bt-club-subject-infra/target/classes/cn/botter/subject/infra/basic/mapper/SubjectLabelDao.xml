@@ -6,6 +6,7 @@
         <result property="id" column="id" jdbcType="INTEGER"/>
         <result property="labelName" column="label_name" jdbcType="VARCHAR"/>
         <result property="sortNum" column="sort_num" jdbcType="INTEGER"/>
+        <result property="categoryId" column="category_id" jdbcType="INTEGER"/>
         <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
         <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
         <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
@@ -16,7 +17,7 @@
     <!--查询单个-->
     <select id="queryById" resultMap="SubjectLabelMap">
         select
-          id, label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted
+          id, label_name, sort_num, category_id, create_by, create_time, updated_by, updated_time, is_deleted
         from subject_label
         where id = #{id}
     </select>
@@ -24,7 +25,7 @@
     <!--查询指定行数据-->
     <select id="queryAllByLimit" resultMap="SubjectLabelMap">
         select
-          id, label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted
+          id, label_name, sort_num, category_id, create_by, create_time, updated_by, updated_time, is_deleted
         from subject_label
         <where>
             <if test="id != null">
@@ -35,6 +36,9 @@
             </if>
             <if test="sortNum != null">
                 and sort_num = #{sortNum}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
             </if>
             <if test="createBy != null and createBy != ''">
                 and create_by = #{createBy}
@@ -52,7 +56,6 @@
                 and is_deleted = #{isDeleted}
             </if>
         </where>
-        limit #{pageable.offset}, #{pageable.pageSize}
     </select>
 
     <!--统计总行数-->
@@ -68,6 +71,9 @@
             </if>
             <if test="sortNum != null">
                 and sort_num = #{sortNum}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
             </if>
             <if test="createBy != null and createBy != ''">
                 and create_by = #{createBy}
@@ -88,7 +94,7 @@
     </select>
     <select id="batchQueryById" resultMap="SubjectLabelMap">
         select
-            id, label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted
+            id, label_name, sort_num, category_id, create_by, create_time, updated_by, updated_time, is_deleted
         from subject_label
         where id in
         <foreach open="(" close=")" collection="list" item="id" separator=",">
@@ -98,27 +104,28 @@
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_label(label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted)
-        values (#{labelName}, #{sortNum}, #{createBy}, #{createTime}, #{updatedBy}, #{updatedTime}, #{isDeleted})
+        insert into subject_label(label_name, sort_num, category_id, create_by, create_time, updated_by, updated_time, is_deleted)
+        values (#{labelName}, #{sortNum}, #{categoryId} , #{createBy}, #{createTime}, #{updatedBy}, #{updatedTime}, #{isDeleted})
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_label(label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted)
+        insert into subject_label(label_name, sort_num,category_id, create_by, create_time, updated_by, updated_time, is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
-        (#{entity.labelName}, #{entity.sortNum}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
+        (#{entity.labelName}, #{entity.sortNum},  #{entity.categoryId}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
         </foreach>
     </insert>
 
     <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_label(label_name, sort_num, create_by, create_time, updated_by, updated_time, is_deleted)
+        insert into subject_label(label_name, sort_num,category_id, create_by, create_time, updated_by, updated_time, is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
-            (#{entity.labelName}, #{entity.sortNum}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
+            (#{entity.labelName}, #{entity.sortNum}, #{entity.categoryId}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
         </foreach>
         on duplicate key update
         label_name = values(label_name),
         sort_num = values(sort_num),
+        category_id = values(category_id),
         create_by = values(create_by),
         create_time = values(create_time),
         updated_by = values(updated_by),
@@ -135,6 +142,9 @@
             </if>
             <if test="sortNum != null">
                 sort_num = #{sortNum},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
             </if>
             <if test="createBy != null and createBy != ''">
                 create_by = #{createBy},
