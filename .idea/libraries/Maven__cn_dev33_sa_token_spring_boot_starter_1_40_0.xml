@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: cn.dev33:sa-token-spring-boot-starter:1.40.0">
+    <CLASSES>
+      <root url="jar://D:/Java/environment/apache-maven-3.8.4/maven-repo/cn/dev33/sa-token-spring-boot-starter/1.40.0/sa-token-spring-boot-starter-1.40.0.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/Java/environment/apache-maven-3.8.4/maven-repo/cn/dev33/sa-token-spring-boot-starter/1.40.0/sa-token-spring-boot-starter-1.40.0-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/Java/environment/apache-maven-3.8.4/maven-repo/cn/dev33/sa-token-spring-boot-starter/1.40.0/sa-token-spring-boot-starter-1.40.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: bt-club-oss-dev
+    name: bt-club-oss
   profiles:
     active: dev
   cloud:

@@ -1,0 +1,16 @@
+server:
+  port: 5000
+spring:
+  cloud:
+    gateway:
+#      设置路由
+      routes:
+        - id: oss
+          uri: lb://bt-club-oss
+#          如果请求地址为/oss/**的话，我们就将后端地址转发到bt-club-oss微服务上
+          predicates:
+            - Path=/oss/**
+#          oss/bt-club-oss/getAll**  => oss/getAll** ， 作用去掉一个前缀
+#          好处：可以让我们限定实际的请求地址，而不对外暴露
+          filters:
+            - StripPrefix=1

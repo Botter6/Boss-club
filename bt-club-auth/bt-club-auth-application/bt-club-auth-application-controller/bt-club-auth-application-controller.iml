@@ -86,5 +86,9 @@
     <orderEntry type="library" name="Maven: com.alibaba:fastjson:1.2.24" level="project" />
     <orderEntry type="library" name="Maven: com.google.guava:guava:19.0" level="project" />
     <orderEntry type="module" module-name="bt-club-auth-domain" />
+    <orderEntry type="library" name="Maven: cn.dev33:sa-token-spring-boot-starter:1.40.0" level="project" />
+    <orderEntry type="library" name="Maven: cn.dev33:sa-token-servlet:1.40.0" level="project" />
+    <orderEntry type="library" name="Maven: cn.dev33:sa-token-core:1.40.0" level="project" />
+    <orderEntry type="library" name="Maven: cn.dev33:sa-token-spring-boot-autoconfig:1.40.0" level="project" />
   </component>
 </module>

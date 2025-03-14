@@ -8,7 +8,7 @@ import org.springframework.context.annotation.ComponentScan;
  * oss服务启动器
  *
  */
-@SpringBootApplication
+@SpringBootApplication()
 @ComponentScan("cn.botter")
 public class OssApplication {
 
