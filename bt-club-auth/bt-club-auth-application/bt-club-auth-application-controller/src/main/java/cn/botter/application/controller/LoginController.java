@@ -37,8 +37,8 @@ public class LoginController {
     // 查询登录状态  ---- http://localhost:8081/acc/isLogin
     @RequestMapping("isLogin")
     public SaResult isLogin() {
-        System.out.println(StpUtil.getTokenTimeout(StpUtil.getTokenInfo().getTokenValue()));
-        return SaResult.ok("是否登录：" + StpUtil.isLogin());
+//        System.out.println(StpUtil.getTokenTimeout(StpUtil.getTokenInfo().getTokenValue()));
+        return SaResult.data(StpUtil.getTokenInfo());
     }
 
     // 查询 Token 信息  ---- http://localhost:8081/acc/tokenInfo
