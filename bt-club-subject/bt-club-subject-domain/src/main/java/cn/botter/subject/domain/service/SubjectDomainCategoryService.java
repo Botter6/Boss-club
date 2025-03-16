@@ -1,7 +1,6 @@
 package cn.botter.subject.domain.service;
 
 import cn.botter.subject.domain.entity.SubjectCategoryBO;
-import cn.botter.subject.infra.basic.entity.SubjectCategory;
 
 import java.util.List;
 
