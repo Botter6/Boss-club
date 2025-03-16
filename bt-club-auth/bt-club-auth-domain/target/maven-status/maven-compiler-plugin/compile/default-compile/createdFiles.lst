@@ -1,0 +1,10 @@
+cn\botter\auth\domain\service\AuthUserDomainService.class
+cn\botter\auth\domain\service\impl\AuthUserDomainServiceImpl.class
+cn\botter\auth\domain\convert\AuthUserConvert.class
+cn\botter\auth\domain\entity\AuthUserBO.class
+cn\botter\auth\domain\convert\AuthRoleConvert.class
+cn\botter\auth\domain\convert\AuthUserConvertImpl.class
+cn\botter\auth\domain\entity\AuthRoleBO.class
+cn\botter\auth\domain\service\AuthRoleDomainService.class
+cn\botter\auth\domain\convert\AuthRoleConvertImpl.class
+cn\botter\auth\domain\service\impl\AuthRoleDomainServiceImpl.class

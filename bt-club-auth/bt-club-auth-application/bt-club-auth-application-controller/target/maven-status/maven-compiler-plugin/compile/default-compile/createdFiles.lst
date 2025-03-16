@@ -1,0 +1,10 @@
+cn\botter\application\controller\AuthRoleController.class
+cn\botter\application\dto\AuthRoleDTO.class
+cn\botter\application\controller\AuthUserController.class
+cn\botter\application\exception\GlobalExceptionHandler.class
+cn\botter\application\dto\AuthUserDTO.class
+cn\botter\application\convert\AuthRoleConvert.class
+cn\botter\application\convert\AuthUserConvertImpl.class
+cn\botter\application\config\GlobalConfig.class
+cn\botter\application\exception\RegistrationException.class
+cn\botter\application\convert\AuthUserConvert.class

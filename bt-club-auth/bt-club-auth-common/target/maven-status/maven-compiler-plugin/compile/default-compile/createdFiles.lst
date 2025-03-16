@@ -1,0 +1,6 @@
+cn\botter\auth\common\entity\Result.class
+cn\botter\auth\common\entity\PageResult.class
+cn\botter\auth\common\enums\UserStatusEnum.class
+cn\botter\auth\common\enums\IsDeletedEnum.class
+cn\botter\auth\common\enums\ResultCodeEnum.class
+cn\botter\auth\common\entity\PageInfo.class

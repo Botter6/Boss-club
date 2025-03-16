@@ -27,22 +27,22 @@ public class SaTokenConfigure {
                 // 登录校验 -- 拦截所有路由，并排除/user/doLogin 用于开放登录
                 // 要先登录，所以先排除
                 System.out.println("-------- 前端访问path：" + SaHolder.getRequest().getRequestPath());
-                SaRouter.match("/**", "/auth/acc/doLogin", r -> StpUtil.checkLogin());
+                SaRouter.match("/auth/**", "/auth/acc/doLogin", r -> StpUtil.checkLogin());
 
-//                // 权限认证 -- 不同模块, 校验不同权限
-//                SaRouter.match("/user/**", r -> StpUtil.checkPermission("user"));
-//                SaRouter.match("/admin/**", r -> StpUtil.checkPermission("admin"));
-//                SaRouter.match("/goods/**", r -> StpUtil.checkPermission("goods"));
-//                SaRouter.match("/orders/**", r -> StpUtil.checkPermission("orders"));
+                // 权限认证 -- 不同模块, 校验不同权限
+
+                SaRouter.match("/oss/**", r -> StpUtil.checkLogin());
+                SaRouter.match("/subject/subject/add", r -> StpUtil.checkPermission("subject:add"));
+                SaRouter.match("/subject/**" , r -> StpUtil.checkLogin() );
 
                 // 更多匹配 ...  */
                 // 角色认证
-                SaRouter.match("/user/**" , r -> StpUtil.checkRole("user"));
-            })
+                SaRouter.match("/auth/**" , r -> StpUtil.checkRole("user"));
+            });
             // 异常处理方法：每次setAuth函数出现异常时进入
-            .setError(e -> {
-                return SaResult.error(e.getMessage());
-            })
-            ;
+//            .setError(e -> {
+//                return SaResult.error(e.getMessage());
+//            });
+
     }
 }

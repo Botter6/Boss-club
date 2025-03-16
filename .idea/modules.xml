@@ -3,28 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/bo-club.iml" filepath="$PROJECT_DIR$/.idea/bo-club.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-api/bt-club-auth-api.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-api/bt-club-auth-api.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-controller/bt-club-auth-application-controller.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-controller/bt-club-auth-application-controller.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-job/bt-club-auth-application-job.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-job/bt-club-auth-application-job.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-mq/bt-club-auth-application-mq.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-application/bt-club-auth-application-mq/bt-club-auth-application-mq.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-common/bt-club-auth-common.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-common/bt-club-auth-common.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-domain/bt-club-auth-domain.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-domain/bt-club-auth-domain.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-infra/bt-club-auth-infra.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-infra/bt-club-auth-infra.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-auth/bt-club-auth-starter/bt-club-auth-starter.iml" filepath="$PROJECT_DIR$/bt-club-auth/bt-club-auth-starter/bt-club-auth-starter.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-gateway/bt-club-gateway.iml" filepath="$PROJECT_DIR$/bt-club-gateway/bt-club-gateway.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-oss/bt-club-oss.iml" filepath="$PROJECT_DIR$/bt-club-oss/bt-club-oss.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-api/bt-club-subject-api.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-api/bt-club-subject-api.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-controller/bt-club-subject-application-controller.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-controller/bt-club-subject-application-controller.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-job/bt-club-subject-application-job.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-job/bt-club-subject-application-job.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-mq/bt-club-subject-application-mq.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-application/bt-club-subject-application-mq/bt-club-subject-application-mq.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-common/bt-club-subject-common.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-common/bt-club-subject-common.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-domain/bt-club-subject-domain.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-domain/bt-club-subject-domain.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/bt-club-subject-infra.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/bt-club-subject-infra.iml" />
-      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-starter/bt-club-subject-starter.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-starter/bt-club-subject-starter.iml" />
     </modules>
   </component>
 </project>

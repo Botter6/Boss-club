@@ -21,10 +21,11 @@ spring:
             - Path=/auth/**
           filters:
             - StripPrefix=1
+
         - id: subject
           uri: lb://bt-club-subject
           predicates:
-            - Path=/subjcet/**
+            - Path=/subject/**
           filters:
             - StripPrefix=1
   # redis配置

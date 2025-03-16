@@ -1,0 +1,8 @@
+cn\botter\gateway\redis\RedisUtil.class
+cn\botter\gateway\enums\ResultCodeEnum.class
+cn\botter\gateway\auth\SaTokenConfigure.class
+cn\botter\gateway\auth\StpInterfaceImpl.class
+cn\botter\gateway\entity\Result.class
+cn\botter\gateway\exception\GatewayExceptionHandler.class
+cn\botter\gateway\redis\RedisConfig.class
+cn\botter\gateway\GatewayStart.class

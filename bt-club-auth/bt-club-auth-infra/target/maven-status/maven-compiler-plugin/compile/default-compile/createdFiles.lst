@@ -1,0 +1,8 @@
+cn\botter\auth\mapper\AuthUserDao.class
+cn\botter\auth\service\impl\AuthRoleServiceImpl.class
+cn\botter\auth\service\impl\AuthUserServiceImpl.class
+cn\botter\auth\service\AuthRoleService.class
+cn\botter\auth\service\AuthUserService.class
+cn\botter\auth\entity\AuthUser.class
+cn\botter\auth\entity\AuthRole.class
+cn\botter\auth\mapper\AuthRoleDao.class
