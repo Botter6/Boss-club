@@ -1,7 +1,8 @@
 package cn.botter.auth.domain.entity;
 
+import lombok.Data;
+
 import java.io.Serializable;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -10,6 +11,7 @@ import java.util.List;
  * @author makejava
  * @since 2025-03-19 21:26:38
  */
+@Data
 public class AuthRolePermissionBO implements Serializable {
     private static final long serialVersionUID = -52202877091462809L;
 
@@ -22,27 +24,11 @@ public class AuthRolePermissionBO implements Serializable {
      * 权限id
      */
     private Integer permissionId;
-/**
-     * 创建人
-     */
-    private String createdBy;
-/**
-     * 创建时间
-     */
-    private Date createdTime;
-/**
-     * 更新人
-     */
-    private String updateBy;
-/**
-     * 更新时间
-     */
-    private Date updateTime;
 
     private Integer isDeleted;
 
 
-    private List<Long> roleIds;
+    private List<Long> permissionIdList;
 
 }
 

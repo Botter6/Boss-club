@@ -1,12 +1,12 @@
 package cn.botter.auth.domain.convert;
 
-import cn.botter.auth.infra.basic.entity.AuthRole;
 import cn.botter.auth.domain.entity.AuthRoleBO;
+import cn.botter.auth.infra.basic.entity.AuthRole;
 import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-19T20:08:33+0800",
+    date = "2025-03-20T10:29:46+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class AuthRoleConvertImpl implements AuthRoleConvert {

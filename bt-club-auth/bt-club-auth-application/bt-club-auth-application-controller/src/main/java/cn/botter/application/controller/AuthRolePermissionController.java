@@ -1,11 +1,12 @@
 package cn.botter.application.controller;
 
-import cn.botter.application.convert.AuthRoleConvert;
+import cn.botter.application.convert.AuthRolePermissionConvert;
 import cn.botter.application.dto.AuthRoleDTO;
+import cn.botter.application.dto.AuthRolePermissionDTO;
 import cn.botter.application.exception.RegistrationException;
 import cn.botter.auth.common.entity.Result;
-import cn.botter.auth.domain.entity.AuthRoleBO;
-import cn.botter.auth.domain.service.AuthRoleDomainService;
+import cn.botter.auth.domain.entity.AuthRolePermissionBO;
+import cn.botter.auth.domain.service.AuthRolePermissionDomainService;
 import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
@@ -29,32 +30,30 @@ import javax.annotation.Resource;
 public class AuthRolePermissionController {
 
     @Resource
-    private AuthRoleDomainService authRoleDomainService;
+    private AuthRolePermissionDomainService authRolePermissionDomainService;
 
     /**
      * 添加用户角色信息
-     * @param authRoleDTO
-     * @return
      */
     @RequestMapping("add")
-    public Result<AuthRoleDTO> add(@RequestBody AuthRoleDTO authRoleDTO) {
+    public Result<AuthRoleDTO> add(@RequestBody AuthRolePermissionDTO authRolePermissionDTO) {
         try {
-            Preconditions.checkNotNull(authRoleDTO.getRoleName() , "用户角色名不能为空");
-            Preconditions.checkNotNull(authRoleDTO.getRoleKey() , "用户角色key不能为空");
+            Preconditions.checkNotNull(authRolePermissionDTO.getRoleId() , "用户角色id不能为空");
+            Preconditions.checkNotNull(authRolePermissionDTO.getPermissionIdList() , "用户权限列表不能为空");
             if (log.isInfoEnabled()){
-                log.info("AuthRoleController.add.dto:{}", JSON.toJSONString(authRoleDTO));
+                log.info("AuthRolePermissionController.add.dto:{}", JSON.toJSONString(authRolePermissionDTO));
             }
-            AuthRoleBO authRoleBO = AuthRoleConvert.INSTANCE.convertDtoToBO(authRoleDTO);
-            Boolean result = authRoleDomainService.add(authRoleBO);
+            AuthRolePermissionBO authRolePermissionBO = AuthRolePermissionConvert.INSTANCE.convertDtoToBo(authRolePermissionDTO);
+            Boolean result = authRolePermissionDomainService.add(authRolePermissionBO);
             if (result!=null && result){
-                return Result.OK("添加用户角色成功!", result);
+                return Result.OK("添加用户角色权限成功!", result);
             }
             else {
                 throw new RegistrationException("用户已存在");
             }
         } catch (Exception e) {
             log.info("AuthRoleController.add.error:{}", e.getMessage());
-            return Result.FAILED("添加用户角色失败!",e.getMessage());
+            return Result.FAILED("添加用户角色权限失败!",e.getMessage());
         }
     }
 

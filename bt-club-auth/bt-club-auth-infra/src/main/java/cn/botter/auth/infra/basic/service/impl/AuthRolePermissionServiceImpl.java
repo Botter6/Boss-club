@@ -4,11 +4,9 @@ import cn.botter.auth.infra.basic.entity.AuthRolePermission;
 import cn.botter.auth.infra.basic.mapper.AuthRolePermissionDao;
 import cn.botter.auth.infra.basic.service.AuthRolePermissionService;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 角色权限关联表(AuthRolePermission)表服务实现类
@@ -66,5 +64,10 @@ public class AuthRolePermissionServiceImpl implements AuthRolePermissionService 
     @Override
     public boolean deleteById(Integer id) {
         return this.authRolePermissionDao.deleteById(id) > 0;
+    }
+
+    @Override
+    public Integer insertBatch(List<AuthRolePermission> authRolePermissionList) {
+        return this.authRolePermissionDao.insertBatch(authRolePermissionList);
     }
 }

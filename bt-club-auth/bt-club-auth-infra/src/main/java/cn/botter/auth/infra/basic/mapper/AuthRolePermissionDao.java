@@ -1,7 +1,8 @@
 package cn.botter.auth.infra.basic.mapper;
 
 import cn.botter.auth.infra.basic.entity.AuthRolePermission;
-import org.springframework.data.domain.Pageable;
+import org.apache.ibatis.annotations.Param;
+
 import java.util.List;
 
 /**

@@ -2,6 +2,8 @@ package cn.botter.auth.infra.basic.service;
 
 import cn.botter.auth.infra.basic.entity.AuthRolePermission;
 
+import java.util.List;
+
 /**
  * 角色权限关联表(AuthRolePermission)表服务接口
  *
@@ -43,4 +45,10 @@ public interface AuthRolePermissionService {
      */
     boolean deleteById(Integer id);
 
+    /**
+     * 批量新增数据接口
+     * @param authRolePermissionList
+     * @return
+     */
+    Integer insertBatch(List<AuthRolePermission> authRolePermissionList);
 }

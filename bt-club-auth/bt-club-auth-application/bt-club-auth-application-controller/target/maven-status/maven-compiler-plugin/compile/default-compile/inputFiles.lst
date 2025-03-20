@@ -1,9 +1,16 @@
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\config\GlobalConfig.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\controller\AuthPermissionController.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\controller\AuthRoleController.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\controller\AuthRolePermissionController.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\controller\AuthUserController.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\controller\UserController.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\convert\AuthPermissionConvert.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\convert\AuthRoleConvert.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\convert\AuthRolePermissionConvert.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\convert\AuthUserConvert.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\dto\AuthPermissionDTO.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\dto\AuthRoleDTO.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\dto\AuthRolePermissionDTO.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\dto\AuthUserDTO.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\exception\GlobalExceptionHandler.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-application\bt-club-auth-application-controller\src\main\java\cn\botter\application\exception\RegistrationException.java
