@@ -6,6 +6,7 @@ import cn.botter.auth.infra.basic.service.AuthPermissionService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (AuthPermission)表服务实现类
@@ -62,5 +63,10 @@ public class AuthPermissionServiceImpl implements AuthPermissionService {
     @Override
     public boolean deleteById(Integer id) {
         return this.authPermissionDao.deleteById(id) > 0;
+    }
+
+    @Override
+    public List<AuthPermission> queryByConditions(List<Integer> permissionIdList) {
+        return this.authPermissionDao.queryByConditions(permissionIdList);
     }
 }

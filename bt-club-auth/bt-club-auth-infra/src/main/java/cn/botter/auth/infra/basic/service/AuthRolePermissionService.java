@@ -51,4 +51,6 @@ public interface AuthRolePermissionService {
      * @return
      */
     Integer insertBatch(List<AuthRolePermission> authRolePermissionList);
+
+    List<AuthRolePermission> queryByConditions(AuthRolePermission authRolePermission);
 }

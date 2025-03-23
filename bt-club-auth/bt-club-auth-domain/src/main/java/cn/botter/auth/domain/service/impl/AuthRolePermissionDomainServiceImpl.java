@@ -1,5 +1,6 @@
 package cn.botter.auth.domain.service.impl;
 
+import cn.botter.auth.common.enums.IsDeletedEnum;
 import cn.botter.auth.domain.entity.AuthRolePermissionBO;
 import cn.botter.auth.domain.service.AuthRolePermissionDomainService;
 import cn.botter.auth.infra.basic.entity.AuthRolePermission;
@@ -37,6 +38,7 @@ public class AuthRolePermissionDomainServiceImpl implements AuthRolePermissionDo
             AuthRolePermission authRolePermission = new AuthRolePermission();
             authRolePermission.setRoleId(authRolePermissionBO.getRoleId());
             authRolePermission.setPermissionId(permissionId.intValue());
+            authRolePermission.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
             authRolePermissionList.add(authRolePermission);
 
         });

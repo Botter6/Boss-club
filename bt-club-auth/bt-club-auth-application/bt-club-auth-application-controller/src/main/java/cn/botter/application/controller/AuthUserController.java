@@ -14,6 +14,10 @@ import cn.botter.application.dto.AuthUserDTO;
 import cn.botter.application.exception.RegistrationException;
 import cn.botter.auth.common.entity.Result;
 import cn.botter.auth.domain.entity.AuthUserBO;
+import cn.botter.auth.domain.service.AuthUserDomainService;
+import cn.dev33.satoken.stp.SaTokenInfo;
+import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.util.SaResult;
 import com.alibaba.druid.util.StringUtils;
 import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;
@@ -21,8 +25,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import cn.botter.auth.domain.service.AuthUserDomainService;
 
 import javax.annotation.Resource;
 import java.util.regex.Pattern;
@@ -204,57 +208,25 @@ public class AuthUserController {
           );
      }
 
-// @PostMapping("/add")
-// public Result<Boolean> add(@RequestBody SubjectCategoryDTO subjectCategoryDTO){
-//  try {
-//   if (log.isInfoEnabled()){
-//    log.info("SubjectCategoryController.add.dto:{}", JSON.toJSONString(subjectCategoryDTO));
-//
-//   }
-//
-//   Preconditions.checkNotNull(subjectCategoryDTO.getCategoryName(),"分类类型不能为空");
-//   Preconditions.checkNotNull(subjectCategoryDTO.getParentId(),"分类父id不能为空");
-////            Preconditions.checkArgument(StringUtils.isEmpty(subjectCategoryDTO.getCategoryName()) , "分类名不能为空");
-////            Preconditions.checkArgument(subjectCategoryDTO.getCategoryName().isEmpty() , "分类名不能为空");
-//   Preconditions.checkNotNull(subjectCategoryDTO.getCategoryName(),"分类名不能为空");
-//   SubjectCategoryBO subjectCategoryBO = SubjectCategoryDTOConverter.INSTANCE.convertBoToCategory(subjectCategoryDTO);
-//   subjectDomainCategoryService.add(subjectCategoryBO);
-//   return Result.OK(true);
-//  }catch (Exception e){
-//   log.info("SubjectCategoryController.add.error:{}",e.getMessage(),e);
-//   return Result.FAILED(e.getMessage());
-//  }
-//
-// }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
      // 测试登录  ---- http://localhost:8081/acc/doLogin?name=zhang&pwd=123456
      @RequestMapping("doLogin")
-     public SaResult doLogin(String name, String pwd) {
-     // 此处仅作模拟示例，真实项目需要从数据库中查询数据进行比对
-     if("zhang".equals(name) && "123456".equals(pwd)) {
-     StpUtil.login(10001);
-     SaTokenInfo saTokenInfo = StpUtil.getTokenInfo();
-     return SaResult.data(saTokenInfo);
-     }
-     return SaResult.error("登录失败");
-     }
+     public SaResult doLogin(@RequestParam("validCode")String validCode) {
+          Preconditions.checkArgument(!StringUtils.isEmpty(validCode) , "验证码不能为空！");
+          // 此处仅作模拟示例，真实项目需要从数据库中查询数据进行比对
+          SaTokenInfo saTokenInfo = authUserDomainService.doLogin(validCode);
+//          if("zhang".equals(name) && "123456".equals(pwd)) {
+//          StpUtil.login(10001);
+//          SaTokenInfo saTokenInfo = StpUtil.getTokenInfo();
+//          return SaResult.data(saTokenInfo);
+//          }
+//          return SaResult.error("登录失败");
+          if (saTokenInfo != null){
+               return SaResult.data(saTokenInfo);
+          }
 
+          return SaResult.error("注册失败！");
+     }
      // 查询登录状态  ---- http://localhost:8081/acc/isLogin
      @RequestMapping("isLogin")
      public SaResult isLogin() {
@@ -274,6 +246,5 @@ public class AuthUserController {
      StpUtil.logout();
      return SaResult.ok();
      }
-     */
 
 }

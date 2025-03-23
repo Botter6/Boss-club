@@ -2,6 +2,7 @@ package cn.botter.auth.domain.service;
 
 
 import cn.botter.auth.domain.entity.AuthUserBO;
+import cn.dev33.satoken.stp.SaTokenInfo;
 
 public interface AuthUserDomainService {
     /**
@@ -16,4 +17,6 @@ public interface AuthUserDomainService {
     Boolean delete(AuthUserBO authUserBO);
 
     AuthUserBO getUserInfo(AuthUserBO authUserBO);
+
+    SaTokenInfo doLogin(String validCode);
 }

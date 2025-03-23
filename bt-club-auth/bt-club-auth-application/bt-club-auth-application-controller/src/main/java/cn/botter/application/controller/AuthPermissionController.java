@@ -74,11 +74,6 @@ public class AuthPermissionController {
     @RequestMapping("update")
     public Result<AuthRoleDTO> update(@RequestBody AuthPermissionDTO authPermissionDTO) {
         try {
-            // 昵称校验：非空
-            Preconditions.checkArgument(
-                    !StringUtils.isEmpty(authPermissionDTO.getName()),
-                    "用户权限名称不能为空"
-            );
             Preconditions.checkNotNull(authPermissionDTO.getId() , "用户权限id不能为空");
             if (log.isInfoEnabled()){
                 log.info("AuthRoleController.update.dto:{}", JSON.toJSONString(authPermissionDTO));
@@ -86,14 +81,14 @@ public class AuthPermissionController {
             AuthPermissionBO authPermissionBO = AuthPermissionConvert.INSTANCE.convertDtoToBo(authPermissionDTO);
             Boolean result = authPermissionDomainService.update(authPermissionBO);
             if (result!=null && result){
-                return Result.OK("添加用户权限成功!", result);
+                return Result.OK("修改用户权限成功!", result);
             }
             else {
                 throw new RegistrationException("服务器异常");
             }
         } catch (Exception e) {
             log.info("AuthRoleController.update.error:{}", e.getMessage());
-            return Result.FAILED("添加用户权限失败!",e.getMessage());
+            return Result.FAILED("修改用户权限失败!",e.getMessage());
         }
     }
 

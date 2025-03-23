@@ -77,5 +77,6 @@ public interface AuthPermissionDao {
      */
     int deleteById(Integer id);
 
+    List<AuthPermission> queryByConditions(@Param("list") List<Integer> permissionIdList);
 }
 

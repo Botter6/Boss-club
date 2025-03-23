@@ -1,6 +1,7 @@
 package cn.botter.auth.domain.service.impl;
 
 import cn.botter.auth.common.enums.IsDeletedEnum;
+import cn.botter.auth.common.enums.IsShowEnum;
 import cn.botter.auth.common.enums.StatusChangeEnum;
 import cn.botter.auth.domain.convert.AuthPermissionConvert;
 import cn.botter.auth.domain.entity.AuthPermissionBO;
@@ -30,6 +31,7 @@ public class AuthPermissionDomainServiceImpl implements AuthPermissionDomainServ
         AuthPermission authPermission = AuthPermissionConvert.INSTANCE.convertBoToPermission(authPermissionBO);
         authPermission.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
         authPermission.setStatus(StatusChangeEnum.OPEN.getCode());
+        authPermission.setShow(IsShowEnum.ENABLE.getCode());
         Integer result = authPermissionService.insert(authPermission);
 
         return result > 0 ;

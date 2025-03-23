@@ -2,6 +2,8 @@ package cn.botter.auth.infra.basic.service;
 
 import cn.botter.auth.infra.basic.entity.AuthPermission;
 
+import java.util.List;
+
 
 /**
  * (AuthPermission)表服务接口
@@ -44,4 +46,5 @@ public interface AuthPermissionService {
      */
     boolean deleteById(Integer id);
 
+    List<AuthPermission> queryByConditions(List<Integer> permissionIdList);
 }

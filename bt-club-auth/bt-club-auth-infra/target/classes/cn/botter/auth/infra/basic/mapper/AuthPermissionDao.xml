@@ -128,6 +128,13 @@ id, name, parent_id, type, menu_url, status, `show`, icon, permission_key, creat
             </if>
         </where>
     </select>
+    <select id="queryByConditions" resultMap="AuthPermissionMap" >
+        select * from auth_permission
+        where id in 
+        <foreach collection="list" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+    </select>
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
