@@ -63,12 +63,10 @@ public class SubjectDomainLabelServiceImpl implements SubjectDomainLabelService 
         return subjectLabelService.update(subjectLabel);
     }
 
+
+
     @Override
     public List<SubjectLabelBO> queryLabelByCategoryId(SubjectLabelBO subjectLabelBO) {
-        /**
-         * 优化功能：
-         *
-         */
         SubjectCategory subjectCategory = subjectCategoryService.queryById(subjectLabelBO.getCategoryId());
         if (subjectCategory.getCategoryType() == CategoryTypeEnum.BIG_TYPE.getCode()){
             SubjectLabel subjectLabel = new SubjectLabel();

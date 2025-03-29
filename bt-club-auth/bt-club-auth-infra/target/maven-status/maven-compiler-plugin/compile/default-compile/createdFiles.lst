@@ -10,7 +10,6 @@ cn\botter\auth\infra\basic\service\impl\AuthRoleServiceImpl.class
 cn\botter\auth\infra\basic\mapper\AuthUserRoleDao.class
 cn\botter\auth\infra\basic\service\impl\AuthUserRoleServiceImpl.class
 cn\botter\auth\infra\basic\entity\AuthUser.class
-cn\botter\auth\service\AuthUserService.class
 cn\botter\auth\entity\AuthUser.class
 cn\botter\auth\infra\basic\entity\AuthUserRole.class
 cn\botter\auth\infra\basic\config\SqlStatementInterceptor.class
@@ -18,10 +17,8 @@ cn\botter\auth\infra\basic\entity\AuthPermission.class
 cn\botter\auth\infra\basic\service\impl\AuthPermissionServiceImpl.class
 cn\botter\auth\infra\basic\service\impl\AuthUserServiceImpl.class
 cn\botter\auth\infra\basic\entity\AuthRolePermission.class
-cn\botter\auth\mapper\AuthUserDao.class
 cn\botter\auth\infra\basic\service\AuthUserService.class
 cn\botter\auth\infra\basic\mapper\AuthUserDao.class
-cn\botter\auth\service\impl\AuthUserServiceImpl.class
 cn\botter\auth\infra\basic\mapper\AuthRoleDao.class
 cn\botter\auth\infra\basic\mapper\AuthRolePermissionDao.class
 cn\botter\auth\infra\basic\service\AuthUserRoleService.class

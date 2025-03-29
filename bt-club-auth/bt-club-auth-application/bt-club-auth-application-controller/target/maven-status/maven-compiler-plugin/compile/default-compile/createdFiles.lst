@@ -11,7 +11,6 @@ cn\botter\application\convert\AuthUserConvertImpl.class
 cn\botter\application\dto\AuthRolePermissionDTO.class
 cn\botter\application\controller\AuthPermissionController.class
 cn\botter\application\dto\AuthPermissionDTO.class
-cn\botter\application\controller\UserController.class
 cn\botter\application\convert\AuthRolePermissionConvert.class
 cn\botter\application\config\GlobalConfig.class
 cn\botter\application\convert\AuthPermissionConvert.class

@@ -82,7 +82,7 @@ public class AuthUserController {
      @RequestMapping("update")
      public Result<Boolean> update(@RequestBody AuthUserDTO authUserDTO) {
           try {
-               Preconditions.checkNotNull(authUserDTO.getId() , "用户id不能为空");
+//               Preconditions.checkNotNull(authUserDTO.getId() , "用户id不能为空");
                if (log.isInfoEnabled()){
                     log.info("AuthUserController.update.dto:{}", JSON.toJSONString(authUserDTO));
                }
@@ -231,20 +231,31 @@ public class AuthUserController {
      @RequestMapping("isLogin")
      public SaResult isLogin() {
      //        System.out.println(StpUtil.getTokenTimeout(StpUtil.getTokenInfo().getTokenValue()));
-     return SaResult.data(StpUtil.getTokenInfo());
+          return SaResult.data("用户是否登录:"+StpUtil.getTokenInfo().isLogin);
      }
 
      // 查询 Token 信息  ---- http://localhost:8081/acc/tokenInfo
      @RequestMapping("tokenInfo")
      public SaResult tokenInfo() {
-     return SaResult.data(StpUtil.getTokenInfo());
+          return SaResult.data(StpUtil.getTokenInfo());
      }
 
      // 测试注销  ---- http://localhost:8081/acc/logout
-     @RequestMapping("logout")
-     public SaResult logout() {
-     StpUtil.logout();
-     return SaResult.ok();
+     @RequestMapping("logOut")
+     public Result logout(@RequestParam String userName) {
+          try{
+               if (log.isInfoEnabled()){
+                    log.info("AuthUserController.logOut.username:{}", userName);
+               }
+               StpUtil.logout(userName);
+               return Result.OK();
+          }
+          catch (Exception e){
+               log.info("AuthUserController.logOut.error:{}", e.getMessage(),e);
+               return Result.FAILED();
+          }
      }
+
+
 
 }

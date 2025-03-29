@@ -10,7 +10,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-15T21:33:43+0800",
+    date = "2025-03-28T17:08:01+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
@@ -43,9 +43,9 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
         subjectInfoBO.setIsDeleted( subjectInfoDTO.getIsDeleted() );
         subjectInfoBO.setLabelId( subjectInfoDTO.getLabelId() );
         subjectInfoBO.setCategoryId( subjectInfoDTO.getCategoryId() );
-        List<String> list3 = subjectInfoDTO.getLabelNames();
+        List<String> list3 = subjectInfoDTO.getLabelName();
         if ( list3 != null ) {
-            subjectInfoBO.setLabelNames( new ArrayList<String>( list3 ) );
+            subjectInfoBO.setLabelName( new ArrayList<String>( list3 ) );
         }
 
         return subjectInfoBO;
@@ -79,9 +79,9 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
         subjectInfoDTO.setIsDeleted( resultInfoBO.getIsDeleted() );
         subjectInfoDTO.setLabelId( resultInfoBO.getLabelId() );
         subjectInfoDTO.setCategoryId( resultInfoBO.getCategoryId() );
-        List<String> list3 = resultInfoBO.getLabelNames();
+        List<String> list3 = resultInfoBO.getLabelName();
         if ( list3 != null ) {
-            subjectInfoDTO.setLabelNames( new ArrayList<String>( list3 ) );
+            subjectInfoDTO.setLabelName( new ArrayList<String>( list3 ) );
         }
 
         return subjectInfoDTO;

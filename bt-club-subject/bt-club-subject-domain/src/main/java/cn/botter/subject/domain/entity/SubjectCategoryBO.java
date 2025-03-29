@@ -3,6 +3,7 @@ package cn.botter.subject.domain.entity;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * (SubjectCategory)实体类
@@ -35,7 +36,15 @@ public class SubjectCategoryBO implements Serializable {
      */
     private Integer parentId;
 
+    /**
+     * 数量
+     */
+    private Integer count;
 
+    /**
+     * 标签bo数量
+     */
+    private List<SubjectLabelBO> labelBOList;
 
 
 }

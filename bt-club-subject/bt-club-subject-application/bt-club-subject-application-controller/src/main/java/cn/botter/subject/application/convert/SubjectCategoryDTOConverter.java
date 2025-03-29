@@ -23,4 +23,6 @@ public interface SubjectCategoryDTOConverter {
     List<SubjectCategoryDTO> convertBoToCategoryDTOList(List<SubjectCategoryBO> subjectCategoryBOList);
 
     SubjectCategoryBO convertDtoToCategoryBO(SubjectCategoryDTO subjectCategoryDTO);
+
+    SubjectCategoryDTO convertBoToDto(SubjectCategoryBO bo);
 }

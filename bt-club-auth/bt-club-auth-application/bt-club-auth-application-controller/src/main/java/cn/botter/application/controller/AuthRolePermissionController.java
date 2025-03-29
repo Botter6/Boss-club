@@ -6,6 +6,7 @@ import cn.botter.application.dto.AuthRolePermissionDTO;
 import cn.botter.application.exception.RegistrationException;
 import cn.botter.auth.common.entity.Result;
 import cn.botter.auth.domain.entity.AuthRolePermissionBO;
+import cn.botter.auth.domain.redis.RedisUtil;
 import cn.botter.auth.domain.service.AuthRolePermissionDomainService;
 import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;

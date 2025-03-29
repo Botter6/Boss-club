@@ -72,11 +72,8 @@ public class SubjectInfoController {
                 log.info("SubjectInfoController.getSubjectPage.dto:{}", JSON.toJSONString(subjectInfoDTO));
 
             }
-            Preconditions.checkNotNull(subjectInfoDTO.getSubjectDifficult(),"题目难度不能为空");
             Preconditions.checkNotNull(subjectInfoDTO.getLabelId(),"题目标签不能为空");
             Preconditions.checkNotNull(subjectInfoDTO.getCategoryId(),"题目分类不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getPageNo(),"分页当前页不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getPageSize(),"分页size不能为空");
 
             /*
                 将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql

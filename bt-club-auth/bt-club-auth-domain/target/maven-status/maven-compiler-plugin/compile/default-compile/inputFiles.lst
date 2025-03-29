@@ -7,6 +7,8 @@ C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\mai
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\entity\AuthRoleBO.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\entity\AuthRolePermissionBO.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\entity\AuthUserBO.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\redis\RedisConfig.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\redis\RedisUtil.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\service\AuthPermissionDomainService.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\service\AuthRoleDomainService.java
 C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-auth\bt-club-auth-domain\src\main\java\cn\botter\auth\domain\service\AuthRolePermissionDomainService.java

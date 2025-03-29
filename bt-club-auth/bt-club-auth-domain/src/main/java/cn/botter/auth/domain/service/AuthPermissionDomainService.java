@@ -2,7 +2,8 @@ package cn.botter.auth.domain.service;
 
 
 import cn.botter.auth.domain.entity.AuthPermissionBO;
-import cn.botter.auth.domain.entity.AuthRoleBO;
+
+import java.util.List;
 
 public interface AuthPermissionDomainService {
 
@@ -26,4 +27,6 @@ public interface AuthPermissionDomainService {
      * @return
      */
     Boolean delete(AuthPermissionBO authPermissionBO);
+
+    List<String> gerPermission(String username);
 }

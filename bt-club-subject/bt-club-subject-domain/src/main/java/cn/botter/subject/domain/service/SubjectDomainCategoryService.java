@@ -28,4 +28,11 @@ public interface SubjectDomainCategoryService {
      * @return
      */
     Boolean delete(SubjectCategoryBO subjectCategoryBO);
+
+    /**
+     * 一次性查询所有的Category和Label
+     * @param subjectCategoryBO
+     * @return
+     */
+    List<SubjectCategoryBO> queryCategoryAndLabel(SubjectCategoryBO subjectCategoryBO);
 }

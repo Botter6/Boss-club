@@ -1,7 +1,6 @@
 package cn.botter.subject.domain.entity;
 
 import cn.botter.subject.common.entity.PageInfo;
-import cn.botter.subject.common.entity.PageResult;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -74,9 +73,9 @@ public class SubjectInfoBO extends PageInfo implements Serializable {
      * 分类id
      */
     private Integer categoryId;
-
-
-
-    private List<String> labelNames;
+    /**
+     * 标签列表名字
+     */
+    private List<String> labelName;
 }
 

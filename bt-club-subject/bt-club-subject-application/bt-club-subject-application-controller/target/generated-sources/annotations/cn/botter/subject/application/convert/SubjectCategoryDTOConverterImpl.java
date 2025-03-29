@@ -8,7 +8,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-15T21:33:44+0800",
+    date = "2025-03-28T17:08:01+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectCategoryDTOConverterImpl implements SubjectCategoryDTOConverter {
@@ -26,6 +26,7 @@ public class SubjectCategoryDTOConverterImpl implements SubjectCategoryDTOConver
         subjectCategoryBO.setCategoryType( subjectCategoryDTO.getCategoryType() );
         subjectCategoryBO.setImageUrl( subjectCategoryDTO.getImageUrl() );
         subjectCategoryBO.setParentId( subjectCategoryDTO.getParentId() );
+        subjectCategoryBO.setCount( subjectCategoryDTO.getCount() );
 
         return subjectCategoryBO;
     }
@@ -38,7 +39,7 @@ public class SubjectCategoryDTOConverterImpl implements SubjectCategoryDTOConver
 
         List<SubjectCategoryDTO> list = new ArrayList<SubjectCategoryDTO>( subjectCategoryBOList.size() );
         for ( SubjectCategoryBO subjectCategoryBO : subjectCategoryBOList ) {
-            list.add( subjectCategoryBOToSubjectCategoryDTO( subjectCategoryBO ) );
+            list.add( convertBoToDto( subjectCategoryBO ) );
         }
 
         return list;
@@ -57,22 +58,25 @@ public class SubjectCategoryDTOConverterImpl implements SubjectCategoryDTOConver
         subjectCategoryBO.setCategoryType( subjectCategoryDTO.getCategoryType() );
         subjectCategoryBO.setImageUrl( subjectCategoryDTO.getImageUrl() );
         subjectCategoryBO.setParentId( subjectCategoryDTO.getParentId() );
+        subjectCategoryBO.setCount( subjectCategoryDTO.getCount() );
 
         return subjectCategoryBO;
     }
 
-    protected SubjectCategoryDTO subjectCategoryBOToSubjectCategoryDTO(SubjectCategoryBO subjectCategoryBO) {
-        if ( subjectCategoryBO == null ) {
+    @Override
+    public SubjectCategoryDTO convertBoToDto(SubjectCategoryBO bo) {
+        if ( bo == null ) {
             return null;
         }
 
         SubjectCategoryDTO subjectCategoryDTO = new SubjectCategoryDTO();
 
-        subjectCategoryDTO.setId( subjectCategoryBO.getId() );
-        subjectCategoryDTO.setCategoryName( subjectCategoryBO.getCategoryName() );
-        subjectCategoryDTO.setCategoryType( subjectCategoryBO.getCategoryType() );
-        subjectCategoryDTO.setImageUrl( subjectCategoryBO.getImageUrl() );
-        subjectCategoryDTO.setParentId( subjectCategoryBO.getParentId() );
+        subjectCategoryDTO.setId( bo.getId() );
+        subjectCategoryDTO.setCategoryName( bo.getCategoryName() );
+        subjectCategoryDTO.setCategoryType( bo.getCategoryType() );
+        subjectCategoryDTO.setImageUrl( bo.getImageUrl() );
+        subjectCategoryDTO.setParentId( bo.getParentId() );
+        subjectCategoryDTO.setCount( bo.getCount() );
 
         return subjectCategoryDTO;
     }

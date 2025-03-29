@@ -79,6 +79,11 @@ public class SubjectCategoryServiceImpl implements SubjectCategoryService {
 
     @Override
     public Boolean delete(SubjectCategory subjectCategory) {
-        return this.delete(subjectCategory);
+        return this.subjectCategoryDao.update(subjectCategory)>0;
+    }
+
+    @Override
+    public Integer querySubjectCount(Integer id) {
+        return this.subjectCategoryDao.querySubjectCount(id);
     }
 }

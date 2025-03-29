@@ -4,7 +4,6 @@ import cn.botter.subject.common.entity.PageResult;
 import cn.botter.subject.common.enums.IsDeletedEnum;
 import cn.botter.subject.domain.convert.SubjectInfoConverter;
 import cn.botter.subject.domain.entity.SubjectInfoBO;
-import cn.botter.subject.domain.entity.SubjectOptionBO;
 import cn.botter.subject.domain.handler.subject.SubjectTypeHandler;
 import cn.botter.subject.domain.handler.subject.SubjectTypeHandlerFactory;
 import cn.botter.subject.domain.service.SubjectDomainInfoService;
@@ -19,11 +18,8 @@ import cn.botter.subject.infra.basic.service.SubjectMappingService;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
-import java.awt.*;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -109,6 +105,15 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
                 subjectInfoBO.getLabelId(), start, subjectInfoBO.getPageSize());
 
         List<SubjectInfoBO> res = SubjectInfoConverter.INSTANCE.convertListInfoToBO(subjectInfoList);
+        res.forEach(info->{
+            SubjectMapping subjectMapping = new SubjectMapping();
+            subjectMapping.setSubjectId(info.getId());
+            List<SubjectMapping> subjectMappingList = subjectMappingService.queryLabelId(subjectMapping);
+            List<Integer> LableIdList = subjectMappingList.stream().map(SubjectMapping::getLabelId).collect(Collectors.toList());
+            List<SubjectLabel> subjectLabelList = subjectLabelService.batchQueryById(LableIdList);
+            List<String> labelNameList = subjectLabelList.stream().map(SubjectLabel::getLabelName).collect(Collectors.toList());
+            info.setLabelName(labelNameList);
+        });
         result.setResult(res);
         result.setTotal(count);
         return result;
@@ -131,7 +136,7 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
 
         subjectInfoBO1.setOptionList(query.getOptionList());
         subjectInfoBO1.setSubjectAnswer(query.getSubjectAnswer());
-        subjectInfoBO1.setLabelNames(labelName);
+        subjectInfoBO1.setLabelName(labelName);
         return subjectInfoBO1;
     }
 

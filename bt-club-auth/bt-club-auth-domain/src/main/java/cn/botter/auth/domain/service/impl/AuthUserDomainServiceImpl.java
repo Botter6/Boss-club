@@ -60,6 +60,7 @@ public class AuthUserDomainServiceImpl implements AuthUserDomainService {
         if (response == 0) {
             authUser.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
             authUser.setStatus(UserStatusEnum.OPEN.getCode());
+            authUser.setAvatar("https://tse2-mm.cn.bing.net/th/id/OIP-C.C6ohk-HyIUXiNeqNeKurlAHaHa?rs=1&pid=ImgDetMain.jpg");
             /*新增用户时，将用户角色初始化成普通角色*/
             AuthRole authRole = new AuthRole();
             authRole.setRoleKey(AuthConstant.NORMAL_USER);

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @BelongsProject: bo-club
@@ -114,6 +115,25 @@ public class AuthPermissionController {
         } catch (Exception e) {
             log.info("AuthRoleController.delete.error:{}", e.getMessage());
             return Result.FAILED("删除用户权限失败!",e.getMessage());
+        }
+    }
+
+    /**
+     * 获取用户权限
+     */
+    @RequestMapping("getPermission")
+    public Result<List<String>> getPermission(String username) {
+        try {
+            // 昵称校验：非空
+            Preconditions.checkArgument(!StringUtils.isEmpty(username),"用户名不能为空！");
+            if (log.isInfoEnabled()){
+                log.info("AuthRoleController.getPermission.username:{}", JSON.toJSONString(username));
+            }
+            List<String> result = authPermissionDomainService.gerPermission(username);
+            return Result.OK(result);
+        } catch (Exception e) {
+            log.info("AuthRoleController.delete.error:{}", e.getMessage());
+            return Result.FAILED("获取用户权限失败!",e.getMessage());
         }
     }
 }

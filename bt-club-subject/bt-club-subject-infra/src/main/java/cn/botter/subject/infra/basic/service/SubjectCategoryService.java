@@ -57,4 +57,6 @@ public interface SubjectCategoryService {
      * @return
      */
     Boolean delete(SubjectCategory subjectCategory);
+
+    Integer querySubjectCount(Integer id);
 }
