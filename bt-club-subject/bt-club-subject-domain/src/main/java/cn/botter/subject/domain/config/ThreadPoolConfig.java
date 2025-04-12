@@ -3,10 +3,7 @@ package cn.botter.subject.domain.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.concurrent.Executors;
-
 import java.util.concurrent.LinkedBlockingDeque;
-
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
@@ -27,6 +24,7 @@ public class ThreadPoolConfig {
                 5,  //
                 TimeUnit.SECONDS,
                 new LinkedBlockingDeque<>(40), //用于缓存任务的阻塞队列
-                Executors.defaultThreadFactory());   //当阻塞队列满了的时候，执行的拒绝策略，这里定义默认的友好拒接策略，尽量不要选择带有抛异常的拒绝策略
+                new DivThreadFactory("label"),
+                new ThreadPoolExecutor.CallerRunsPolicy());   //当阻塞队列满了的时候，执行的拒绝策略，这里定义默认的友好拒接策略，尽量不要选择带有抛异常的拒绝策略
     }
 }

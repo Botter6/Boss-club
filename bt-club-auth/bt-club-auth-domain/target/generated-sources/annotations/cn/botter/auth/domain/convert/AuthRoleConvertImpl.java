@@ -6,8 +6,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-28T08:17:28+0800",
-    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
+    date = "2025-04-04T16:29:34+0800",
+    comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
 )
 public class AuthRoleConvertImpl implements AuthRoleConvert {
 
@@ -19,14 +19,14 @@ public class AuthRoleConvertImpl implements AuthRoleConvert {
 
         AuthRole authRole = new AuthRole();
 
-        authRole.setId( authRoleBO.getId() );
-        authRole.setRoleName( authRoleBO.getRoleName() );
-        authRole.setRoleKey( authRoleBO.getRoleKey() );
         authRole.setCreatedBy( authRoleBO.getCreatedBy() );
         authRole.setCreatedTime( authRoleBO.getCreatedTime() );
+        authRole.setId( authRoleBO.getId() );
+        authRole.setIsDeleted( authRoleBO.getIsDeleted() );
+        authRole.setRoleKey( authRoleBO.getRoleKey() );
+        authRole.setRoleName( authRoleBO.getRoleName() );
         authRole.setUpdateBy( authRoleBO.getUpdateBy() );
         authRole.setUpdateTime( authRoleBO.getUpdateTime() );
-        authRole.setIsDeleted( authRoleBO.getIsDeleted() );
 
         return authRole;
     }

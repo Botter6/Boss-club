@@ -10,7 +10,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-03-28T17:08:01+0800",
+    date = "2025-04-06T22:15:56+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
@@ -23,6 +23,8 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
 
         SubjectInfoBO subjectInfoBO = new SubjectInfoBO();
 
+        subjectInfoBO.setPageNo( subjectInfoDTO.getPageNo() );
+        subjectInfoBO.setPageSize( subjectInfoDTO.getPageSize() );
         subjectInfoBO.setId( subjectInfoDTO.getId() );
         subjectInfoBO.setSubjectName( subjectInfoDTO.getSubjectName() );
         subjectInfoBO.setSubjectDifficult( subjectInfoDTO.getSubjectDifficult() );
@@ -47,6 +49,7 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
         if ( list3 != null ) {
             subjectInfoBO.setLabelName( new ArrayList<String>( list3 ) );
         }
+        subjectInfoBO.setKeyWord( subjectInfoDTO.getKeyWord() );
 
         return subjectInfoBO;
     }
@@ -59,6 +62,8 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
 
         SubjectInfoDTO subjectInfoDTO = new SubjectInfoDTO();
 
+        subjectInfoDTO.setPageNo( resultInfoBO.getPageNo() );
+        subjectInfoDTO.setPageSize( resultInfoBO.getPageSize() );
         subjectInfoDTO.setId( resultInfoBO.getId() );
         subjectInfoDTO.setSubjectName( resultInfoBO.getSubjectName() );
         subjectInfoDTO.setSubjectDifficult( resultInfoBO.getSubjectDifficult() );
@@ -83,6 +88,7 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
         if ( list3 != null ) {
             subjectInfoDTO.setLabelName( new ArrayList<String>( list3 ) );
         }
+        subjectInfoDTO.setKeyWord( resultInfoBO.getKeyWord() );
 
         return subjectInfoDTO;
     }

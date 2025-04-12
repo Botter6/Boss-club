@@ -77,5 +77,9 @@ public class SubjectInfoBO extends PageInfo implements Serializable {
      * 标签列表名字
      */
     private List<String> labelName;
+    /**
+     * 关键词
+     */
+    private String KeyWord;
 }
 

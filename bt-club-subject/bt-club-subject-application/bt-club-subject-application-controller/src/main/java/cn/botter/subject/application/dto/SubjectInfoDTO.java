@@ -71,8 +71,14 @@ public class SubjectInfoDTO extends PageInfo implements Serializable {
      * 分类id
      */
     private Integer categoryId;
-
+    /**
+     * 标签名列表
+     */
     private List<String> labelName;
+    /**
+     * 关键词
+     */
+    private String KeyWord;
 
 }
 

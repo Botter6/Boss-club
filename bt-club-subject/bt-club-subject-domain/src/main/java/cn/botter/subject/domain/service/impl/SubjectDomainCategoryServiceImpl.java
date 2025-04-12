@@ -5,6 +5,7 @@ import cn.botter.subject.domain.convert.SubjectCategoryConverter;
 import cn.botter.subject.domain.entity.SubjectCategoryBO;
 import cn.botter.subject.domain.entity.SubjectLabelBO;
 import cn.botter.subject.domain.service.SubjectDomainCategoryService;
+import cn.botter.subject.domain.utils.LocalCacheUtil;
 import cn.botter.subject.infra.basic.entity.SubjectCategory;
 import cn.botter.subject.infra.basic.entity.SubjectLabel;
 import cn.botter.subject.infra.basic.entity.SubjectMapping;
@@ -22,9 +23,12 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @Slf4j
@@ -38,6 +42,8 @@ public class SubjectDomainCategoryServiceImpl implements SubjectDomainCategorySe
     private SubjectLabelService subjectLabelService;
     @Resource
     private ThreadPoolExecutor threadPoolExecutor;
+    @Resource
+    private LocalCacheUtil localCacheUtil;
     @Override
     public void add(SubjectCategoryBO subjectCategoryBO) {
         if (log.isInfoEnabled()){
@@ -98,16 +104,51 @@ public class SubjectDomainCategoryServiceImpl implements SubjectDomainCategorySe
     @SneakyThrows
     @Override
     public List<SubjectCategoryBO> queryCategoryAndLabel(SubjectCategoryBO subjectCategoryBO) {
+        String cacheKey = "categoryAndLabel."+subjectCategoryBO.getId();
+        Integer id = subjectCategoryBO.getId();
+        List<SubjectCategoryBO> result = localCacheUtil.getResult(cacheKey, SubjectCategoryBO.class, (key) -> getSubjectCategoryBOS(id));
+        return result;
+    }
+
+    private List<SubjectCategoryBO> getSubjectCategoryBOS(Integer categoryId) {
         //查询当前大类下的所有分类
         SubjectCategory subjectCategory = new SubjectCategory();
-        subjectCategory.setParentId(subjectCategoryBO.getId());
+        subjectCategory.setParentId(categoryId);
         subjectCategory.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
         List<SubjectCategory> subjectCategoryList = subjectCategoryService.queryCategory(subjectCategory);
+
         if (log.isInfoEnabled()){
             log.info("SubjectCategoryController.queryPrimaryCategory.bolist:{}", JSON.toJSONString(subjectCategoryList));
         }
         List<SubjectCategoryBO> subjectCategoryBOS = SubjectCategoryConverter.INSTANCE.convertBoToCategoryList(subjectCategoryList);
 
+//        return getSubjectCategoryBOS(subjectCategoryBOS);
+
+        //使用CompletableFuture实现多线程的开发
+        Stream<CompletableFuture<Map<Integer, List<SubjectLabelBO>>>> completableFutureStream = subjectCategoryBOS.stream().map(category ->
+                CompletableFuture.supplyAsync(() -> getSubjectLabelBOList(category), threadPoolExecutor));
+        Map<Integer, List<SubjectLabelBO>> map = new HashMap<>();
+        completableFutureStream.forEach(future -> {
+            try {
+                Map<Integer, List<SubjectLabelBO>> result = future.get();
+                if (!CollectionUtils.isEmpty(result)) {
+                    map.putAll(result);
+                }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+        subjectCategoryBOS.forEach(category -> {
+            List<SubjectLabelBO> labelBOList = map.get(category.getId());
+            if (!CollectionUtils.isEmpty(labelBOList)) {
+                category.setLabelBOList(labelBOList);
+            }
+        });
+        return subjectCategoryBOS;
+    }
+
+    private List<SubjectCategoryBO> getSubjectCategoryBOSByFutureTask(List<SubjectCategoryBO> subjectCategoryBOS)
+                                    throws InterruptedException, ExecutionException {
         //使用FutureTask实现多并发
         List<FutureTask<Map<Integer , List<SubjectLabelBO>>>> futureTaskList = new LinkedList<>(); //将任务同意处理后，做遍历
         subjectCategoryBOS.forEach(category -> {

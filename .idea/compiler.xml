@@ -15,6 +15,7 @@
         <module name="bt-club-WeChat" />
         <module name="bt-club-auth-domain" />
         <module name="bt-club-subject-domain" />
+        <module name="SpringMogon" />
         <module name="bt-club-auth-starter" />
         <module name="bt-club-subject-infra" />
         <module name="bt-club-gateway" />
@@ -28,10 +29,13 @@
         <module name="bt-club-auth-application-mq" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="8" />
+    <bytecodeTargetLevel target="8">
+      <module name="TestMogonDb" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="SpringMogon" options="-parameters" />
       <module name="bo-club" options="" />
     </option>
   </component>

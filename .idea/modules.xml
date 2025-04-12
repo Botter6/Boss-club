@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/bo-club.iml" filepath="$PROJECT_DIR$/.idea/bo-club.iml" />
+      <module fileurl="file://$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/bt-club-subject-infra.iml" filepath="$PROJECT_DIR$/bt-club-subject/bt-club-subject-infra/bt-club-subject-infra.iml" />
     </modules>
   </component>
 </project>

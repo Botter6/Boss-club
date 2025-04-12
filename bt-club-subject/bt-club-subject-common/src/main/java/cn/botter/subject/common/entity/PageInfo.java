@@ -1,5 +1,8 @@
 package cn.botter.subject.common.entity;
 
+import lombok.Data;
+
+@Data
 public class PageInfo {
     private Integer pageNo = 1;
     private Integer pageSize = 20;

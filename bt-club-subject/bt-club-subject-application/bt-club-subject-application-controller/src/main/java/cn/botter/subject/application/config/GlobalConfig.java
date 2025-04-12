@@ -1,11 +1,13 @@
 package cn.botter.subject.application.config;
 
+import cn.botter.subject.application.interceptor.LoginInterceptor;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport;
 
 import java.util.List;
@@ -28,5 +30,11 @@ public class GlobalConfig extends WebMvcConfigurationSupport {
         objectMapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
         MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter = new MappingJackson2HttpMessageConverter(objectMapper);
         return mappingJackson2HttpMessageConverter;
+    }
+    @Override
+    protected void addInterceptors(InterceptorRegistry registry) {
+        //对于/**请求都走loginInterceptor拦截器
+        registry.addInterceptor(new LoginInterceptor())
+                .addPathPatterns("/**").excludePathPatterns("/user/doLogin");
     }
 }

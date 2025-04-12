@@ -4,15 +4,20 @@ import cn.botter.subject.application.convert.SubjectCategoryDTOConverter;
 import cn.botter.subject.application.convert.SubjectLabelDTOConverter;
 import cn.botter.subject.application.dto.SubjectCategoryDTO;
 import cn.botter.subject.application.dto.SubjectLabelDTO;
+import cn.botter.subject.application.utils.LoginUtil;
 import cn.botter.subject.common.entity.Result;
 import cn.botter.subject.domain.entity.SubjectCategoryBO;
 import cn.botter.subject.domain.service.SubjectDomainCategoryService;
 import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -155,12 +160,19 @@ public class SubjectCategoryController {
      * @return
      */
     @PostMapping("/queryCategoryAndLabel")
-    public Result<List<SubjectCategoryDTO>> queryCategoryAndLabel(@RequestBody SubjectCategoryDTO subjectCategoryDTO){
+    public Result<List<SubjectCategoryDTO>> queryCategoryAndLabel(@RequestBody SubjectCategoryDTO subjectCategoryDTO ,
+                                                                  HttpServletRequest request){
         try{
             if (log.isInfoEnabled()){
-                log.info("SubjectCategoryController.delete.dto:{}",
+                log.info("SubjectCategoryController.queryCategoryAndLabel.dto:{}",
                         JSON.toJSONString(subjectCategoryDTO));
             }
+            if (log.isInfoEnabled()) {
+                log.info("request:{}",request);
+            }
+
+            String loginId = LoginUtil.getThreadLocalLoginId("loginId");
+
             Preconditions.checkNotNull(subjectCategoryDTO.getId(),"id不能为空！");
             SubjectCategoryBO subjectCategoryBO = SubjectCategoryDTOConverter.INSTANCE.convertDtoToCategoryBO(subjectCategoryDTO);
             List<SubjectCategoryBO> subjectCategoryBOList = subjectDomainCategoryService.queryCategoryAndLabel(subjectCategoryBO);

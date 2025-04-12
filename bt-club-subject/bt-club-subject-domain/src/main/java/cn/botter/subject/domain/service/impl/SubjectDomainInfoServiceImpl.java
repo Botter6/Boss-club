@@ -7,14 +7,8 @@ import cn.botter.subject.domain.entity.SubjectInfoBO;
 import cn.botter.subject.domain.handler.subject.SubjectTypeHandler;
 import cn.botter.subject.domain.handler.subject.SubjectTypeHandlerFactory;
 import cn.botter.subject.domain.service.SubjectDomainInfoService;
-import cn.botter.subject.infra.basic.entity.SubjectBrief;
-import cn.botter.subject.infra.basic.entity.SubjectInfo;
-import cn.botter.subject.infra.basic.entity.SubjectLabel;
-import cn.botter.subject.infra.basic.entity.SubjectMapping;
-import cn.botter.subject.infra.basic.service.SubjectBriefService;
-import cn.botter.subject.infra.basic.service.SubjectInfoService;
-import cn.botter.subject.infra.basic.service.SubjectLabelService;
-import cn.botter.subject.infra.basic.service.SubjectMappingService;
+import cn.botter.subject.infra.basic.entity.*;
+import cn.botter.subject.infra.basic.service.*;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -38,7 +32,8 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
     private SubjectBriefService subjectBriefService;
     @Resource
     private SubjectLabelService subjectLabelService;
-
+    @Resource
+    private SubjectESService subjectESService;
     public void add(SubjectInfoBO subjectInfoBO) {
         if (log.isInfoEnabled()) {
             log.info("SubjectDomainInfoServiceImpl.add.bo:{}", JSON.toJSONString(subjectInfoBO));
@@ -121,6 +116,10 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
 
     @Override
     public SubjectInfoBO querySubjectInfo(SubjectInfoBO subjectInfoBO) {
+        if (log.isInfoEnabled()) {
+            log.info("querySubjectInfo:{}", JSON.toJSONString(subjectInfoBO));
+        }
+
         SubjectInfo subjectInfo = subjectInfoService.queryById(subjectInfoBO.getId());
         SubjectInfoBO subjectInfoBO1 =  SubjectInfoConverter.INSTANCE.convertInfoToBO(subjectInfo);
         SubjectTypeHandler handler = subjectTypeHandlerFactory.getHandler(subjectInfo.getSubjectType());
@@ -138,6 +137,15 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
         subjectInfoBO1.setSubjectAnswer(query.getSubjectAnswer());
         subjectInfoBO1.setLabelName(labelName);
         return subjectInfoBO1;
+    }
+
+    @Override
+    public PageResult<SubjectInfoES> getSubjectPageBySearch(SubjectInfoBO subjectInfoBO) {
+        SubjectInfoES subjectInfoES = new SubjectInfoES();
+        subjectInfoES.setKeyWord(subjectInfoBO.getKeyWord());
+        subjectInfoES.setPageNo(subjectInfoBO.getPageNo());
+        subjectInfoES.setPageSize(subjectInfoBO.getPageSize());
+        return subjectESService.querySubjectList(subjectInfoES);
     }
 
 }

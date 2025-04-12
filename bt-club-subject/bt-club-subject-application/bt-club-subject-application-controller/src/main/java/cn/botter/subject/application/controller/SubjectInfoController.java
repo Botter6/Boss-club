@@ -11,6 +11,7 @@ import cn.botter.subject.domain.entity.SubjectAnswerBO;
 import cn.botter.subject.domain.entity.SubjectInfoBO;
 import cn.botter.subject.domain.service.SubjectDomainInfoService;
 import cn.botter.subject.infra.basic.entity.SubjectInfo;
+import cn.botter.subject.infra.basic.entity.SubjectInfoES;
 import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
@@ -114,6 +115,26 @@ public class SubjectInfoController {
 
         }catch (Exception e){
             log.info("SubjectLabelController.getSubjectPage.error:{}",e.getMessage(),e);
+            return Result.FAILED(e.getMessage());
+        }
+    }
+
+    @RequestMapping("/getSubjectPageBySearch")
+    public Result<List<SubjectInfoES>> getSubjectPageBySearch(@RequestBody SubjectInfoDTO subjectInfoDTO){
+        try {
+            if (log.isInfoEnabled()){
+                log.info("SubjectInfoController.getSubjectPageBySearch.dto:{}", JSON.toJSONString(subjectInfoDTO));
+            }
+            Preconditions.checkNotNull(subjectInfoDTO.getKeyWord(),"关键词不能为空");
+
+            /*
+                将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql
+             */
+            SubjectInfoBO subjectInfoBO = SubjectInfoDTOConverter.INSTANCE.convertDtoToBo(subjectInfoDTO);
+            PageResult<SubjectInfoES> subjectPage = subjectDomainInfoService.getSubjectPageBySearch(subjectInfoBO);
+            return Result.OK(subjectPage);
+        }catch (Exception e){
+            log.info("SubjectLabelController.getSubjectPageBySearch.error:{}",e.getMessage(),e);
             return Result.FAILED(e.getMessage());
         }
     }
