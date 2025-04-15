@@ -15,6 +15,7 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/../../Mogon/SpringMogon/pom.xml" />
         <option value="$PROJECT_DIR$/../../TestMogonDb/pom.xml" />
       </set>
     </option>
