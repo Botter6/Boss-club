@@ -8,8 +8,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-04T16:29:35+0800",
-    comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+    date = "2025-04-20T12:18:51+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class AuthRolePermissionConvertImpl implements AuthRolePermissionConvert {
 
@@ -22,13 +22,13 @@ public class AuthRolePermissionConvertImpl implements AuthRolePermissionConvert 
         AuthRolePermissionBO authRolePermissionBO = new AuthRolePermissionBO();
 
         authRolePermissionBO.setId( authRolePermissionDTO.getId() );
-        authRolePermissionBO.setIsDeleted( authRolePermissionDTO.getIsDeleted() );
+        authRolePermissionBO.setRoleId( authRolePermissionDTO.getRoleId() );
         authRolePermissionBO.setPermissionId( authRolePermissionDTO.getPermissionId() );
+        authRolePermissionBO.setIsDeleted( authRolePermissionDTO.getIsDeleted() );
         List<Long> list = authRolePermissionDTO.getPermissionIdList();
         if ( list != null ) {
             authRolePermissionBO.setPermissionIdList( new ArrayList<Long>( list ) );
         }
-        authRolePermissionBO.setRoleId( authRolePermissionDTO.getRoleId() );
 
         return authRolePermissionBO;
     }

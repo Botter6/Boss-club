@@ -1,4 +1,4 @@
-package cn.botter.subject.application.context;
+package cn.botter.subject.common.context;
 
 import java.util.Map;
 import java.util.Objects;
@@ -13,6 +13,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * @Version: 1.0
  */
 public class LoginContext {
+    /**
+     * 定义常量可继承本地线程，通过map中的key访问
+     */
     private static final InheritableThreadLocal<Map<String , Object>> THREAD_LOCAL =
             new InheritableThreadLocal<>();
 

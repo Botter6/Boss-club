@@ -6,8 +6,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-04T16:29:35+0800",
-    comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+    date = "2025-04-20T12:18:51+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class AuthPermissionConvertImpl implements AuthPermissionConvert {
 
@@ -19,20 +19,20 @@ public class AuthPermissionConvertImpl implements AuthPermissionConvert {
 
         AuthPermissionBO authPermissionBO = new AuthPermissionBO();
 
-        authPermissionBO.setCreatedBy( authPermissionDTO.getCreatedBy() );
-        authPermissionBO.setCreatedTime( authPermissionDTO.getCreatedTime() );
-        authPermissionBO.setIcon( authPermissionDTO.getIcon() );
         authPermissionBO.setId( authPermissionDTO.getId() );
-        authPermissionBO.setIsDeleted( authPermissionDTO.getIsDeleted() );
-        authPermissionBO.setMenuUrl( authPermissionDTO.getMenuUrl() );
         authPermissionBO.setName( authPermissionDTO.getName() );
         authPermissionBO.setParentId( authPermissionDTO.getParentId() );
-        authPermissionBO.setPermissionKey( authPermissionDTO.getPermissionKey() );
-        authPermissionBO.setShow( authPermissionDTO.getShow() );
-        authPermissionBO.setStatus( authPermissionDTO.getStatus() );
         authPermissionBO.setType( authPermissionDTO.getType() );
+        authPermissionBO.setMenuUrl( authPermissionDTO.getMenuUrl() );
+        authPermissionBO.setStatus( authPermissionDTO.getStatus() );
+        authPermissionBO.setShow( authPermissionDTO.getShow() );
+        authPermissionBO.setIcon( authPermissionDTO.getIcon() );
+        authPermissionBO.setPermissionKey( authPermissionDTO.getPermissionKey() );
+        authPermissionBO.setCreatedBy( authPermissionDTO.getCreatedBy() );
+        authPermissionBO.setCreatedTime( authPermissionDTO.getCreatedTime() );
         authPermissionBO.setUpdateBy( authPermissionDTO.getUpdateBy() );
         authPermissionBO.setUpdateTime( authPermissionDTO.getUpdateTime() );
+        authPermissionBO.setIsDeleted( authPermissionDTO.getIsDeleted() );
 
         return authPermissionBO;
     }

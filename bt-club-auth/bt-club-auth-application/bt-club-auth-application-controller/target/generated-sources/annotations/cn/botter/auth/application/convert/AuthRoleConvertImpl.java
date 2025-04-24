@@ -6,8 +6,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-04T16:29:35+0800",
-    comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+    date = "2025-04-20T12:18:51+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class AuthRoleConvertImpl implements AuthRoleConvert {
 
@@ -19,14 +19,14 @@ public class AuthRoleConvertImpl implements AuthRoleConvert {
 
         AuthRoleBO authRoleBO = new AuthRoleBO();
 
+        authRoleBO.setId( authRoleDTO.getId() );
+        authRoleBO.setRoleName( authRoleDTO.getRoleName() );
+        authRoleBO.setRoleKey( authRoleDTO.getRoleKey() );
         authRoleBO.setCreatedBy( authRoleDTO.getCreatedBy() );
         authRoleBO.setCreatedTime( authRoleDTO.getCreatedTime() );
-        authRoleBO.setId( authRoleDTO.getId() );
-        authRoleBO.setIsDeleted( authRoleDTO.getIsDeleted() );
-        authRoleBO.setRoleKey( authRoleDTO.getRoleKey() );
-        authRoleBO.setRoleName( authRoleDTO.getRoleName() );
         authRoleBO.setUpdateBy( authRoleDTO.getUpdateBy() );
         authRoleBO.setUpdateTime( authRoleDTO.getUpdateTime() );
+        authRoleBO.setIsDeleted( authRoleDTO.getIsDeleted() );
 
         return authRoleBO;
     }

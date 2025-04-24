@@ -1,6 +1,5 @@
 package cn.botter.auth.domain.entity;
 
-;
 
 import lombok.Data;
 

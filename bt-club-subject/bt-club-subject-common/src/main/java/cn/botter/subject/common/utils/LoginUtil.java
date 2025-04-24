@@ -1,6 +1,6 @@
-package cn.botter.subject.application.utils;
+package cn.botter.subject.common.utils;
 
-import cn.botter.subject.application.context.LoginContext;
+import cn.botter.subject.common.context.LoginContext;
 
 /**
  * @BelongsProject: bo-club
@@ -12,7 +12,7 @@ import cn.botter.subject.application.context.LoginContext;
  */
 public class LoginUtil {
 
-    public static String getThreadLocalLoginId(String key){
+    public static String getLoginId(String key){
         return LoginContext.get(key).toString();
     }
 }

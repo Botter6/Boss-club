@@ -4,8 +4,8 @@ import cn.botter.subject.application.convert.SubjectCategoryDTOConverter;
 import cn.botter.subject.application.convert.SubjectLabelDTOConverter;
 import cn.botter.subject.application.dto.SubjectCategoryDTO;
 import cn.botter.subject.application.dto.SubjectLabelDTO;
-import cn.botter.subject.application.utils.LoginUtil;
 import cn.botter.subject.common.entity.Result;
+import cn.botter.subject.common.utils.LoginUtil;
 import cn.botter.subject.domain.entity.SubjectCategoryBO;
 import cn.botter.subject.domain.service.SubjectDomainCategoryService;
 import com.alibaba.fastjson.JSON;
@@ -20,7 +20,6 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.LinkedList;
 import java.util.List;
-
 @RestController
 @RequestMapping("/subject/category")
 @Slf4j
@@ -171,7 +170,7 @@ public class SubjectCategoryController {
                 log.info("request:{}",request);
             }
 
-            String loginId = LoginUtil.getThreadLocalLoginId("loginId");
+            String loginId = LoginUtil.getLoginId("loginId");
 
             Preconditions.checkNotNull(subjectCategoryDTO.getId(),"id不能为空！");
             SubjectCategoryBO subjectCategoryBO = SubjectCategoryDTOConverter.INSTANCE.convertDtoToCategoryBO(subjectCategoryDTO);

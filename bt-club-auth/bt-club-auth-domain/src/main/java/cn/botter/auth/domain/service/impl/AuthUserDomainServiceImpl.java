@@ -53,9 +53,7 @@ public class AuthUserDomainServiceImpl implements AuthUserDomainService {
     @Override
     public Integer register(AuthUserBO authUserBO) {
         AuthUser authUser = AuthUserConvert.INSTANCE.convertBoToAuthUser(authUserBO);
-        /**
-         * 用户是否存在
-         */
+        // 用户是否存在
         long response = authUserService.queryUser(authUser);
         if (response == 0) {
             authUser.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
@@ -68,7 +66,6 @@ public class AuthUserDomainServiceImpl implements AuthUserDomainService {
             if (authUser.getPassword()!=null) {
                 authUser.setPassword(SaSecureUtil.md5BySalt(authUser.getPassword(),salt));  /*对用户密码进行加密*/
             }
-
             Integer insert = authUserService.insert(authUser);
             AuthUserRole authUserRole = new AuthUserRole();
             authUserRole.setUserId(authUser.getId());
@@ -81,7 +78,6 @@ public class AuthUserDomainServiceImpl implements AuthUserDomainService {
             List<AuthRole> roleList = new LinkedList<>();
             roleList.add(authRoleResult);
             redisUtil.set(roleKey , new Gson().toJson(roleList));
-
             //再将permission的东西放入redis中
             AuthRolePermission authRolePermission = new AuthRolePermission();
             authRolePermission.setRoleId(authRoleResult.getId()); //通过roleID查询所有的permission

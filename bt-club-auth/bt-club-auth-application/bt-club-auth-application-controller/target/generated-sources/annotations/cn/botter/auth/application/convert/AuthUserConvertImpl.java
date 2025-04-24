@@ -6,8 +6,8 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-04T16:29:35+0800",
-    comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+    date = "2025-04-20T12:18:51+0800",
+    comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class AuthUserConvertImpl implements AuthUserConvert {
 
@@ -19,22 +19,22 @@ public class AuthUserConvertImpl implements AuthUserConvert {
 
         AuthUserBO authUserBO = new AuthUserBO();
 
+        authUserBO.setId( authUserDTO.getId() );
+        authUserBO.setUserName( authUserDTO.getUserName() );
+        authUserBO.setNickName( authUserDTO.getNickName() );
+        authUserBO.setEmail( authUserDTO.getEmail() );
+        authUserBO.setPhone( authUserDTO.getPhone() );
+        authUserBO.setPassword( authUserDTO.getPassword() );
+        authUserBO.setSex( authUserDTO.getSex() );
         authUserBO.setAvatar( authUserDTO.getAvatar() );
+        authUserBO.setStatus( authUserDTO.getStatus() );
+        authUserBO.setIntroduce( authUserDTO.getIntroduce() );
+        authUserBO.setExtJson( authUserDTO.getExtJson() );
         authUserBO.setCreatedBy( authUserDTO.getCreatedBy() );
         authUserBO.setCreatedTime( authUserDTO.getCreatedTime() );
-        authUserBO.setEmail( authUserDTO.getEmail() );
-        authUserBO.setExtJson( authUserDTO.getExtJson() );
-        authUserBO.setId( authUserDTO.getId() );
-        authUserBO.setIntroduce( authUserDTO.getIntroduce() );
-        authUserBO.setIsDeleted( authUserDTO.getIsDeleted() );
-        authUserBO.setNickName( authUserDTO.getNickName() );
-        authUserBO.setPassword( authUserDTO.getPassword() );
-        authUserBO.setPhone( authUserDTO.getPhone() );
-        authUserBO.setSex( authUserDTO.getSex() );
-        authUserBO.setStatus( authUserDTO.getStatus() );
         authUserBO.setUpdateBy( authUserDTO.getUpdateBy() );
         authUserBO.setUpdateTime( authUserDTO.getUpdateTime() );
-        authUserBO.setUserName( authUserDTO.getUserName() );
+        authUserBO.setIsDeleted( authUserDTO.getIsDeleted() );
 
         return authUserBO;
     }
@@ -47,22 +47,22 @@ public class AuthUserConvertImpl implements AuthUserConvert {
 
         AuthUserDTO authUserDTO = new AuthUserDTO();
 
+        authUserDTO.setId( getUserBO.getId() );
+        authUserDTO.setUserName( getUserBO.getUserName() );
+        authUserDTO.setNickName( getUserBO.getNickName() );
+        authUserDTO.setEmail( getUserBO.getEmail() );
+        authUserDTO.setPhone( getUserBO.getPhone() );
+        authUserDTO.setPassword( getUserBO.getPassword() );
+        authUserDTO.setSex( getUserBO.getSex() );
         authUserDTO.setAvatar( getUserBO.getAvatar() );
+        authUserDTO.setStatus( getUserBO.getStatus() );
+        authUserDTO.setIntroduce( getUserBO.getIntroduce() );
+        authUserDTO.setExtJson( getUserBO.getExtJson() );
         authUserDTO.setCreatedBy( getUserBO.getCreatedBy() );
         authUserDTO.setCreatedTime( getUserBO.getCreatedTime() );
-        authUserDTO.setEmail( getUserBO.getEmail() );
-        authUserDTO.setExtJson( getUserBO.getExtJson() );
-        authUserDTO.setId( getUserBO.getId() );
-        authUserDTO.setIntroduce( getUserBO.getIntroduce() );
-        authUserDTO.setIsDeleted( getUserBO.getIsDeleted() );
-        authUserDTO.setNickName( getUserBO.getNickName() );
-        authUserDTO.setPassword( getUserBO.getPassword() );
-        authUserDTO.setPhone( getUserBO.getPhone() );
-        authUserDTO.setSex( getUserBO.getSex() );
-        authUserDTO.setStatus( getUserBO.getStatus() );
         authUserDTO.setUpdateBy( getUserBO.getUpdateBy() );
         authUserDTO.setUpdateTime( getUserBO.getUpdateTime() );
-        authUserDTO.setUserName( getUserBO.getUserName() );
+        authUserDTO.setIsDeleted( getUserBO.getIsDeleted() );
 
         return authUserDTO;
     }

@@ -1,6 +1,6 @@
 package cn.botter.subject.application.controller;
 
-import cn.botter.subject.application.utils.LoginUtil;
+import cn.botter.subject.common.utils.LoginUtil;
 import cn.botter.subject.common.entity.PageResult;
 import cn.botter.subject.infra.basic.entity.SubjectInfoES;
 import cn.botter.subject.infra.basic.service.SubjectESService;
@@ -24,7 +24,7 @@ public class TestFeignController {
     private SubjectESService subjectESService;
     @GetMapping("testFeign")
     public void testFeign() {
-        String loginId = LoginUtil.getThreadLocalLoginId("loginId");
+        String loginId = LoginUtil.getLoginId("loginId");
         UserInfo userInfo = userRpc.getUserInfo(loginId);
         log.info("testFeign.userInfo:{}", userInfo);
     }
