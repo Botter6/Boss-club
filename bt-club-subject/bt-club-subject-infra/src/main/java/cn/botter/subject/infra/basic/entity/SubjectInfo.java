@@ -65,7 +65,10 @@ public class SubjectInfo implements Serializable {
     private Date updateTime;
     
     private Integer isDeleted;
-
+    /**
+     * 记录条数
+     */
+    private Integer subjectCount;
 
 }
 

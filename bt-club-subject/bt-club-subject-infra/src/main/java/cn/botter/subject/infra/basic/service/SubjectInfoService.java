@@ -50,4 +50,6 @@ public interface SubjectInfoService {
     int countByCondition(SubjectInfo subjectInfo, Integer categoryId, Integer labelId);
 
     List<SubjectInfo> queryPage(SubjectInfo subjectInfo, Integer categoryId, Integer labelId, Integer start, Integer pageSize);
+
+    List<SubjectInfo> getContributeCount();
 }

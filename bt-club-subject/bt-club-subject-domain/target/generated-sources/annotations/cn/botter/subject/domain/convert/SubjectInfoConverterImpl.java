@@ -8,7 +8,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-20T12:47:43+0800",
+    date = "2025-04-26T17:44:21+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectInfoConverterImpl implements SubjectInfoConverter {
@@ -29,6 +29,7 @@ public class SubjectInfoConverterImpl implements SubjectInfoConverter {
         subjectInfo.setSubjectScore( subjectInfoBO.getSubjectScore() );
         subjectInfo.setSubjectParse( subjectInfoBO.getSubjectParse() );
         subjectInfo.setIsDeleted( subjectInfoBO.getIsDeleted() );
+        subjectInfo.setSubjectCount( subjectInfoBO.getSubjectCount() );
 
         return subjectInfo;
     }
@@ -63,6 +64,7 @@ public class SubjectInfoConverterImpl implements SubjectInfoConverter {
         subjectInfoBO.setSubjectScore( subjectInfo.getSubjectScore() );
         subjectInfoBO.setSubjectParse( subjectInfo.getSubjectParse() );
         subjectInfoBO.setIsDeleted( subjectInfo.getIsDeleted() );
+        subjectInfoBO.setSubjectCount( subjectInfo.getSubjectCount() );
 
         return subjectInfoBO;
     }

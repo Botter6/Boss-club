@@ -33,19 +33,19 @@ public class SubjectLabel implements Serializable {
     /**
      * 创建人
      */
-    private String createBy;
+    private String createdBy;
     /**
      * 创建时间
      */
-    private Date createTime;
+    private Date createdTime;
     /**
      * 更新人
      */
-    private String updatedBy;
+    private String updateBy;
     /**
      * 更新时间
      */
-    private Date updatedTime;
+    private Date updateTime;
     /**
      * 是否逻辑删除
      */

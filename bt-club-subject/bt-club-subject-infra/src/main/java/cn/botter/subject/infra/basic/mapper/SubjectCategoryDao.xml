@@ -8,10 +8,10 @@
         <result property="categoryType" column="category_type" jdbcType="INTEGER"/>
         <result property="imageUrl" column="image_url" jdbcType="VARCHAR"/>
         <result property="parentId" column="parent_id" jdbcType="INTEGER"/>
-        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
-        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-        <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
-        <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
         <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
     </resultMap>
 
@@ -89,17 +89,17 @@
             <if test="parentId != null and parentId != ''">
                 and parent_id = #{parentId}
             </if>
-            <if test="createBy != null and createBy != ''">
-                and create_by = #{createBy}
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
             </if>
-            <if test="createTime != null">
-                and create_time = #{createTime}
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
             </if>
-            <if test="updatedBy != null and updatedBy != ''">
-                and updated_by = #{updatedBy}
+            <if test="updateBy != null and updateBy != ''">
+                and update_by = #{updateBy}
             </if>
-            <if test="updatedTime != null">
-                and updated_time = #{updatedTime}
+            <if test="updateTime != null">
+                and update_time = #{updateTime}
             </if>
             <if test="isDeleted != null">
                 and is_deleted = #{isDeleted}
@@ -115,13 +115,13 @@
     </select>
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_category(category_name, category_type, image_url, parent_id ,create_by,create_time,updated_by,updated_time,is_deleted)
-        values (#{categoryName}, #{categoryType}, #{imageUrl}, #{parentId} ,#{createBy},#{createTime},#{updatedBy},#{updatedTime}, #{isDeleted})
+        insert into subject_category(category_name, category_type, image_url, parent_id ,created_by,created_time,update_by,update_time,is_deleted)
+        values (#{categoryName}, #{categoryType}, #{imageUrl}, #{parentId} ,#{createdBy},#{createdTime},#{updateBy},#{updateTime}, #{isDeleted})
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
         insert into subject_category(category_name, category_type, image_url,parent_id )
---         ,create_by,create_time,update_by,update_time,is_deleted)
+--         ,created_by,created_time,update_by,update_time,is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
         (#{entity.categoryName}, #{entity.categoryType}, #{entity.imageUrl}, #{entity.parentId})
@@ -130,7 +130,7 @@
 
     <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
         insert into subject_category(category_name, category_type, image_url,parent_id)
---          ,create_by,create_time,update_by,update_time,is_deleted)
+--          ,created_by,created_time,update_by,update_time,is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
             (#{entity.categoryName}, #{entity.categoryType}, #{entity.imageUrl}, #{entity.parentId})
@@ -158,17 +158,17 @@
             <if test="parentId != null and parentId != ''">
                 parent_id = #{parentId},
             </if>
-            <if test="createBy != null and createBy != ''">
-                create_by = #{createBy},
+            <if test="createdBy != null and createdBy != ''">
+                created_by = #{createdBy},
             </if>
-            <if test="createTime != null">
-                create_time = #{createTime},
+            <if test="createdTime != null">
+                created_time = #{createdTime},
             </if>
-            <if test="updatedBy != null and updatedBy != ''">
-                updated_by = #{updatedBy},
+            <if test="updateBy != null and updateBy != ''">
+                update_by = #{updateBy},
             </if>
-            <if test="updatedTime != null">
-                updated_time = #{updatedTime},
+            <if test="updateTime != null">
+                update_time = #{updateTime},
             </if>
             <if test="isDeleted != null">
                 is_deleted = #{isDeleted}

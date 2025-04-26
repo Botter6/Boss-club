@@ -6,17 +6,17 @@
         <result property="id" column="id" jdbcType="INTEGER"/>
         <result property="subjectId" column="subject_id" jdbcType="INTEGER"/>
         <result property="subjectAnswer" column="subject_answer" jdbcType="VARCHAR"/>
-        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
-        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-        <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
-        <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_time" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
         <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
     </resultMap>
 
     <!--查询单个-->
     <select id="queryById" resultMap="SubjectBriefMap">
         select
-          id, subject_id, subject_answer, create_by, create_time, updated_by, updated_time, is_deleted
+          id, subject_id, subject_answer, created_by, created_time, update_by, update_time, is_deleted
         from subject_brief
         where id = #{id}
     </select>
@@ -24,7 +24,7 @@
     <!--查询指定行数据-->
     <select id="queryAllByLimit" resultMap="SubjectBriefMap">
         select
-          id, subject_id, subject_answer, create_by, create_time, updated_by, updated_time, is_deleted
+          id, subject_id, subject_answer, created_by, created_time, update_by, update_time, is_deleted
         from subject_brief
         <where>
             <if test="id != null">
@@ -36,17 +36,17 @@
             <if test="subjectAnswer != null and subjectAnswer != ''">
                 and subject_answer = #{subjectAnswer}
             </if>
-            <if test="createBy != null and createBy != ''">
-                and create_by = #{createBy}
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
             </if>
-            <if test="createTime != null">
-                and create_time = #{createTime}
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
             </if>
-            <if test="updatedBy != null and updatedBy != ''">
-                and updated_by = #{updatedBy}
+            <if test="updateBy != null and updateBy != ''">
+                and update_time = #{updateBy}
             </if>
-            <if test="updatedTime != null">
-                and updated_time = #{updatedTime}
+            <if test="updateTime != null">
+                and update_time = #{updateTime}
             </if>
             <if test="isDeleted != null">
                 and is_deleted = #{isDeleted}
@@ -68,17 +68,17 @@
             <if test="subjectAnswer != null and subjectAnswer != ''">
                 and subject_answer = #{subjectAnswer}
             </if>
-            <if test="createBy != null and createBy != ''">
-                and create_by = #{createBy}
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
             </if>
-            <if test="createTime != null">
-                and create_time = #{createTime}
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
             </if>
-            <if test="updatedBy != null and updatedBy != ''">
-                and updated_by = #{updatedBy}
+            <if test="updateBy != null and updateBy != ''">
+                and update_time = #{updateBy}
             </if>
-            <if test="updatedTime != null">
-                and updated_time = #{updatedTime}
+            <if test="updateTime != null">
+                and update_time = #{updateTime}
             </if>
             <if test="isDeleted != null">
                 and is_deleted = #{isDeleted}
@@ -88,31 +88,31 @@
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_brief(subject_id, subject_answer, create_by, create_time, updated_by, updated_time, is_deleted)
-        values (#{subjectId}, #{subjectAnswer}, #{createBy}, #{createTime}, #{updatedBy}, #{updatedTime}, #{isDeleted})
+        insert into subject_brief(subject_id, subject_answer, created_by, created_time, update_by, update_time, is_deleted)
+        values (#{subjectId}, #{subjectAnswer}, #{createdBy}, #{createdTime}, #{updateBy}, #{updateTime}, #{isDeleted})
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_brief(subject_id, subject_answer, create_by, create_time, updated_by, updated_time, is_deleted)
+        insert into subject_brief(subject_id, subject_answer, created_by, created_time, update_time, update_time, is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
-        (#{entity.subjectId}, #{entity.subjectAnswer}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
+        (#{entity.subjectId}, #{entity.subjectAnswer}, #{entity.createdBy}, #{entity.createdTime}, #{entity.updateBy}, #{entity.updateTime}, #{entity.isDeleted})
         </foreach>
     </insert>
 
     <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into subject_brief(subject_id, subject_answer, create_by, create_time, updated_by, updated_time, is_deleted)
+        insert into subject_brief(subject_id, subject_answer, created_by, created_time, update_time, update_time, is_deleted)
         values
         <foreach collection="entities" item="entity" separator=",">
-            (#{entity.subjectId}, #{entity.subjectAnswer}, #{entity.createBy}, #{entity.createTime}, #{entity.updatedBy}, #{entity.updatedTime}, #{entity.isDeleted})
+            (#{entity.subjectId}, #{entity.subjectAnswer}, #{entity.createdBy}, #{entity.createdTime}, #{entity.updateBy}, #{entity.updateTime}, #{entity.isDeleted})
         </foreach>
         on duplicate key update
         subject_id = values(subject_id),
         subject_answer = values(subject_answer),
-        create_by = values(create_by),
-        create_time = values(create_time),
-        updated_by = values(updated_by),
-        updated_time = values(updated_time),
+        created_by = values(created_by),
+        created_time = values(created_time),
+        update_time = values(update_time),
+        update_time = values(update_time),
         is_deleted = values(is_deleted)
     </insert>
 
@@ -126,17 +126,17 @@
             <if test="subjectAnswer != null and subjectAnswer != ''">
                 subject_answer = #{subjectAnswer},
             </if>
-            <if test="createBy != null and createBy != ''">
-                create_by = #{createBy},
+            <if test="createdBy != null and createdBy != ''">
+                created_by = #{createdBy},
             </if>
-            <if test="createTime != null">
-                create_time = #{createTime},
+            <if test="createdTime != null">
+                created_time = #{createdTime},
             </if>
-            <if test="updatedBy != null and updatedBy != ''">
-                updated_by = #{updatedBy},
+            <if test="updateBy != null and updateBy != ''">
+                update_time = #{updateBy},
             </if>
-            <if test="updatedTime != null">
-                updated_time = #{updatedTime},
+            <if test="updateTime != null">
+                update_time = #{updateTime},
             </if>
             <if test="isDeleted != null">
                 is_deleted = #{isDeleted},

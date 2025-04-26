@@ -2,6 +2,7 @@ cn\botter\auth\domain\entity\AuthPermissionBO.class
 cn\botter\auth\domain\entity\AuthUserBO.class
 cn\botter\auth\domain\convert\AuthPermissionConvert.class
 cn\botter\auth\domain\convert\AuthUserConvertImpl.class
+cn\botter\auth\domain\redis\RedisConfig.class
 cn\botter\auth\domain\service\AuthRoleDomainService.class
 cn\botter\auth\domain\service\impl\AuthRolePermissionDomainServiceImpl.class
 cn\botter\auth\domain\entity\AuthRolePermissionBO.class
@@ -16,6 +17,8 @@ cn\botter\auth\domain\convert\AuthRoleConvert.class
 cn\botter\auth\domain\entity\AuthRoleBO.class
 cn\botter\auth\domain\convert\AuthRoleConvertImpl.class
 cn\botter\auth\domain\convert\AuthRolePermissionConvertImpl.class
+cn\botter\auth\domain\redis\RedisUtil.class
 cn\botter\auth\domain\service\AuthPermissionDomainService.class
+cn\botter\auth\domain\service\impl\AuthPermissionDomainServiceImpl$1.class
 cn\botter\auth\domain\service\impl\AuthRoleDomainServiceImpl.class
 cn\botter\auth\domain\convert\AuthRolePermissionConvert.class

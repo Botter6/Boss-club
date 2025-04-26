@@ -67,15 +67,38 @@ public class SubjectInfoServiceImpl implements SubjectInfoService {
         return this.subjectInfoDao.deleteById(id) > 0;
     }
 
+    /**
+     * 查询一个分类下的记录条数
+     * @param subjectInfo
+     * @param categoryId
+     * @param labelId
+     * @return
+     */
     @Override
     public int countByCondition(SubjectInfo subjectInfo, Integer categoryId, Integer labelId) {
         return this.subjectInfoDao.countByCondition(subjectInfo,categoryId,labelId);
-
-//        return 0;
     }
 
+    /**
+     * 分页查询
+     * @param subjectInfo
+     * @param categoryId
+     * @param labelId
+     * @param start
+     * @param pageSize
+     * @return
+     */
     @Override
     public List<SubjectInfo> queryPage(SubjectInfo subjectInfo, Integer categoryId, Integer labelId, Integer start, Integer pageSize) {
         return this.subjectInfoDao.queryPage(subjectInfo,categoryId,labelId,start,pageSize);
+    }
+
+    /**
+     * 获取题目贡献榜
+     * @return
+     */
+    @Override
+    public List<SubjectInfo> getContributeCount() {
+        return this.subjectInfoDao.getContributeCount();
     }
 }

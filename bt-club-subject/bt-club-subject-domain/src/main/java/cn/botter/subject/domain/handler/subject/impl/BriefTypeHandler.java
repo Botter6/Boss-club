@@ -2,7 +2,6 @@ package cn.botter.subject.domain.handler.subject.impl;
 
 import cn.botter.subject.common.enums.SubjectInfoTypeEnum;
 import cn.botter.subject.domain.entity.SubjectInfoBO;
-import cn.botter.subject.domain.entity.SubjectOptionBO;
 import cn.botter.subject.domain.handler.subject.SubjectTypeHandler;
 import cn.botter.subject.infra.basic.entity.SubjectBrief;
 import cn.botter.subject.infra.basic.service.SubjectBriefService;
@@ -30,7 +29,6 @@ public class BriefTypeHandler implements SubjectTypeHandler {
         SubjectBrief subjectBrief = new SubjectBrief();
         subjectBrief.setSubjectAnswer(subjectAnswer);
         subjectBrief.setSubjectId(subjectInfoBO.getId());
-        System.out.println(subjectBrief);
         service.add(subjectBrief);
     }
 

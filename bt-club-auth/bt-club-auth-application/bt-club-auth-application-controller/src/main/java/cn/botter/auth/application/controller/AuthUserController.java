@@ -215,12 +215,7 @@ public class AuthUserController {
           Preconditions.checkArgument(!StringUtils.isEmpty(validCode) , "验证码不能为空！");
           // 此处仅作模拟示例，真实项目需要从数据库中查询数据进行比对
           SaTokenInfo saTokenInfo = authUserDomainService.doLogin(validCode);
-//          if("zhang".equals(name) && "123456".equals(pwd)) {
-//          StpUtil.login(10001);
-//          SaTokenInfo saTokenInfo = StpUtil.getTokenInfo();
-//          return SaResult.data(saTokenInfo);
-//          }
-//          return SaResult.error("登录失败");
+
           if (saTokenInfo != null){
                return SaResult.data(saTokenInfo);
           }

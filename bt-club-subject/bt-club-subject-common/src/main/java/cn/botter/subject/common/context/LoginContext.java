@@ -31,6 +31,9 @@ public class LoginContext {
     public static void remove(){
         THREAD_LOCAL.remove();
     }
+    public static String getLoginId(){
+        return (String) getThreadMap().get("loginId");
+    }
     public static Map<String,Object> getThreadMap(){
         Map<String, Object> map = THREAD_LOCAL.get();
         if(Objects.isNull(map)){

@@ -1,5 +1,7 @@
 package cn.botter.subject.infra.basic.entity;
 
+import lombok.Data;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -9,6 +11,7 @@ import java.util.Date;
  * @author makejava
  * @since 2025-02-24 15:09:22
  */
+@Data
 public class SubjectRadio implements Serializable {
     private static final long serialVersionUID = -85750619140485921L;
     /**
@@ -34,102 +37,24 @@ public class SubjectRadio implements Serializable {
     /**
      * 创建人
      */
-    private String createBy;
+    private String createdBy;
     /**
      * 创建时间
      */
-    private Date createTime;
+    private Date createdTime;
     /**
      * 更新人
      */
-    private String updatedBy;
+    private String updateBy;
     /**
      * 更新时间
      */
-    private Date updatedTime;
+    private Date updateTime;
     
     private Integer isDeleted;
 
 
-    public Integer getId() {
-        return id;
-    }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public Integer getSubjectId() {
-        return subjectId;
-    }
-
-    public void setSubjectId(Integer subjectId) {
-        this.subjectId = subjectId;
-    }
-
-    public Integer getOptionType() {
-        return optionType;
-    }
-
-    public void setOptionType(Integer optionType) {
-        this.optionType = optionType;
-    }
-
-    public String getOptionContent() {
-        return optionContent;
-    }
-
-    public void setOptionContent(String optionContent) {
-        this.optionContent = optionContent;
-    }
-
-    public Integer getIsCorrect() {
-        return isCorrect;
-    }
-
-    public void setIsCorrect(Integer isCorrect) {
-        this.isCorrect = isCorrect;
-    }
-
-    public String getCreateBy() {
-        return createBy;
-    }
-
-    public void setCreateBy(String createBy) {
-        this.createBy = createBy;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public String getUpdatedBy() {
-        return updatedBy;
-    }
-
-    public void setUpdatedBy(String updatedBy) {
-        this.updatedBy = updatedBy;
-    }
-
-    public Date getUpdatedTime() {
-        return updatedTime;
-    }
-
-    public void setUpdatedTime(Date updatedTime) {
-        this.updatedTime = updatedTime;
-    }
-
-    public Integer getIsDeleted() {
-        return isDeleted;
-    }
-
-    public void setIsDeleted(Integer isDeleted) {
-        this.isDeleted = isDeleted;
-    }
 
 }
 

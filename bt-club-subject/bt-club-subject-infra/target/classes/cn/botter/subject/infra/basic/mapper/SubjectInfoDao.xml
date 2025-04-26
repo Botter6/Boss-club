@@ -168,6 +168,16 @@
         </if>
         limit #{start} , #{pageSize}
     </select>
+    <select id="getContributeCount" resultType="cn.botter.subject.infra.basic.entity.SubjectInfo">
+        select  COUNT(0) as subjectCount ,
+                created_by as createdBy
+        from subject_info
+        where is_deleted = 0
+          and created_by is not null
+        GROUP BY created_by
+        ORDER BY subjectCount DESC
+        limit 0,5;
+    </select>
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">

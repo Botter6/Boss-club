@@ -10,7 +10,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-04-20T12:47:46+0800",
+    date = "2025-04-26T17:44:25+0800",
     comments = "version: 1.4.2.Final, compiler: javac, environment: Java 1.8.0_441 (Oracle Corporation)"
 )
 public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
@@ -50,6 +50,13 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
             subjectInfoBO.setLabelName( new ArrayList<String>( list3 ) );
         }
         subjectInfoBO.setKeyWord( subjectInfoDTO.getKeyWord() );
+        subjectInfoBO.setCreateUser( subjectInfoDTO.getCreateUser() );
+        subjectInfoBO.setCreateUserAvatar( subjectInfoDTO.getCreateUserAvatar() );
+        subjectInfoBO.setSubjectCount( subjectInfoDTO.getSubjectCount() );
+        subjectInfoBO.setLiked( subjectInfoDTO.getLiked() );
+        subjectInfoBO.setLikedCount( subjectInfoDTO.getLikedCount() );
+        subjectInfoBO.setNextSubjectId( subjectInfoDTO.getNextSubjectId() );
+        subjectInfoBO.setLastSubjectId( subjectInfoDTO.getLastSubjectId() );
 
         return subjectInfoBO;
     }
@@ -89,8 +96,29 @@ public class SubjectInfoDTOConverterImpl implements SubjectInfoDTOConverter {
             subjectInfoDTO.setLabelName( new ArrayList<String>( list3 ) );
         }
         subjectInfoDTO.setKeyWord( resultInfoBO.getKeyWord() );
+        subjectInfoDTO.setCreateUser( resultInfoBO.getCreateUser() );
+        subjectInfoDTO.setCreateUserAvatar( resultInfoBO.getCreateUserAvatar() );
+        subjectInfoDTO.setSubjectCount( resultInfoBO.getSubjectCount() );
+        subjectInfoDTO.setLiked( resultInfoBO.getLiked() );
+        subjectInfoDTO.setLikedCount( resultInfoBO.getLikedCount() );
+        subjectInfoDTO.setNextSubjectId( resultInfoBO.getNextSubjectId() );
+        subjectInfoDTO.setLastSubjectId( resultInfoBO.getLastSubjectId() );
 
         return subjectInfoDTO;
+    }
+
+    @Override
+    public List<SubjectInfoDTO> convertBoToDtoList(List<SubjectInfoBO> boList) {
+        if ( boList == null ) {
+            return null;
+        }
+
+        List<SubjectInfoDTO> list = new ArrayList<SubjectInfoDTO>( boList.size() );
+        for ( SubjectInfoBO subjectInfoBO : boList ) {
+            list.add( convertBoToDto( subjectInfoBO ) );
+        }
+
+        return list;
     }
 
     protected SubjectAnswerBO subjectAnswerListDTOToSubjectAnswerBO(SubjectAnswerListDTO subjectAnswerListDTO) {

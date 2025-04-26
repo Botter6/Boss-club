@@ -6,6 +6,8 @@ import cn.botter.subject.domain.entity.SubjectInfoBO;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
+
 @Mapper
 public interface SubjectInfoDTOConverter {
 
@@ -19,6 +21,8 @@ public interface SubjectInfoDTOConverter {
     SubjectInfoBO convertDtoToBo(SubjectInfoDTO subjectInfoDTO);
 
     SubjectInfoDTO convertBoToDto(SubjectInfoBO resultInfoBO);
+
+    List<SubjectInfoDTO> convertBoToDtoList(List<SubjectInfoBO> boList);
 
 
 //    SubjectInfoDTO  convertBotoDto(PageResult<SubjectInfoBO> subjectInfoBO);

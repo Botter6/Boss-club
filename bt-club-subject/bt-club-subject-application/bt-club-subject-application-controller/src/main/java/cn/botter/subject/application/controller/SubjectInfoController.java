@@ -31,19 +31,25 @@ public class SubjectInfoController {
     @Resource
     private SubjectDomainInfoService subjectDomainInfoService;
 
+    /**
+     * 这是一个添加题目的接口
+     *
+     * @param subjectInfoDTO
+     * @return
+     */
     @PostMapping("/add")
-    public Result<Boolean> add(@RequestBody SubjectInfoDTO subjectInfoDTO){
+    public Result<Boolean> add(@RequestBody SubjectInfoDTO subjectInfoDTO) {
         try {
-            if (log.isInfoEnabled()){
+            if (log.isInfoEnabled()) {
                 log.info("SubjectInfoController.add.dto:{}", JSON.toJSONString(subjectInfoDTO));
 
             }
-            Preconditions.checkNotNull(subjectInfoDTO.getSubjectName(),"题目名称不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getSubjectDifficult(),"题目难度不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getSubjectType(),"题目类型不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getSubjectScore(),"题目分数不能为空");
-            Preconditions.checkNotNull(!CollectionUtils.isEmpty(subjectInfoDTO.getCategoryIds()),"题目分类id不能为空");
-            Preconditions.checkNotNull(!CollectionUtils.isEmpty(subjectInfoDTO.getLabelIds()),"题目标签id不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getSubjectName(), "题目名称不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getSubjectDifficult(), "题目难度不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getSubjectType(), "题目类型不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getSubjectScore(), "题目分数不能为空");
+            Preconditions.checkNotNull(!CollectionUtils.isEmpty(subjectInfoDTO.getCategoryIds()), "题目分类id不能为空");
+            Preconditions.checkNotNull(!CollectionUtils.isEmpty(subjectInfoDTO.getLabelIds()), "题目标签id不能为空");
 //            Preconditions.checkNotNull(!CollectionUtils.isEmpty(subjectInfoDTO.getOptionList()),"题目的答案List不能为空");
             /*
                 将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql
@@ -59,22 +65,27 @@ public class SubjectInfoController {
             subjectDomainInfoService.add(subjectInfoBO);
             return Result.OK(true);
 
-        }catch (Exception e){
-            log.info("SubjectLabelController.add.error:{}",e.getMessage(),e);
+        } catch (Exception e) {
+            log.info("SubjectLabelController.add.error:{}", e.getMessage(), e);
             return Result.FAILED(e.getMessage());
         }
     }
 
-
+    /**
+     * 这是一个获取题目详细信息的接口
+     *
+     * @param subjectInfoDTO
+     * @return
+     */
     @PostMapping("/getSubjectPage")
-    public Result<PageResult<SubjectInfoDTO>> getSubjectPage(@RequestBody SubjectInfoDTO subjectInfoDTO){
+    public Result<PageResult<SubjectInfoDTO>> getSubjectPage(@RequestBody SubjectInfoDTO subjectInfoDTO) {
         try {
-            if (log.isInfoEnabled()){
+            if (log.isInfoEnabled()) {
                 log.info("SubjectInfoController.getSubjectPage.dto:{}", JSON.toJSONString(subjectInfoDTO));
 
             }
-            Preconditions.checkNotNull(subjectInfoDTO.getLabelId(),"题目标签不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getCategoryId(),"题目分类不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getLabelId(), "题目标签不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getCategoryId(), "题目分类不能为空");
 
             /*
                 将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql
@@ -86,20 +97,26 @@ public class SubjectInfoController {
             PageResult<SubjectInfoBO> subjectPage = subjectDomainInfoService.getSubjectPage(subjectInfoBO);
             return Result.OK(subjectPage);
 
-        }catch (Exception e){
-            log.info("SubjectLabelController.getSubjectPage.error:{}",e.getMessage(),e);
+        } catch (Exception e) {
+            log.info("SubjectLabelController.getSubjectPage.error:{}", e.getMessage(), e);
             return Result.FAILED(e.getMessage());
         }
     }
 
+    /**
+     * 这是一个根据题目id进行查询详细信息
+     *
+     * @param subjectInfoDTO
+     * @return
+     */
     @PostMapping("/querySubjectInfo")
-    public Result<SubjectInfo> querySubjectInfo(@RequestBody SubjectInfoDTO subjectInfoDTO){
+    public Result<SubjectInfo> querySubjectInfo(@RequestBody SubjectInfoDTO subjectInfoDTO) {
         try {
-            if (log.isInfoEnabled()){
+            if (log.isInfoEnabled()) {
                 log.info("SubjectInfoController.getSubjectPage.dto:{}", JSON.toJSONString(subjectInfoDTO));
 
             }
-            Preconditions.checkNotNull(subjectInfoDTO.getId(),"题目id不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getId(), "题目id不能为空");
 
 
             /*
@@ -113,19 +130,25 @@ public class SubjectInfoController {
 //            PageResult<SubjectInfoBO> subjectPage = subjectDomainInfoService.getSubjectPage(subjectInfoBO);
             return Result.OK(res);
 
-        }catch (Exception e){
-            log.info("SubjectLabelController.getSubjectPage.error:{}",e.getMessage(),e);
+        } catch (Exception e) {
+            log.info("SubjectLabelController.getSubjectPage.error:{}", e.getMessage(), e);
             return Result.FAILED(e.getMessage());
         }
     }
 
+    /**
+     * 这是一个全局es的搜索接口
+     *
+     * @param subjectInfoDTO
+     * @return
+     */
     @RequestMapping("/getSubjectPageBySearch")
-    public Result<List<SubjectInfoES>> getSubjectPageBySearch(@RequestBody SubjectInfoDTO subjectInfoDTO){
+    public Result<List<SubjectInfoES>> getSubjectPageBySearch(@RequestBody SubjectInfoDTO subjectInfoDTO) {
         try {
-            if (log.isInfoEnabled()){
+            if (log.isInfoEnabled()) {
                 log.info("SubjectInfoController.getSubjectPageBySearch.dto:{}", JSON.toJSONString(subjectInfoDTO));
             }
-            Preconditions.checkNotNull(subjectInfoDTO.getKeyWord(),"关键词不能为空");
+            Preconditions.checkNotNull(subjectInfoDTO.getKeyWord(), "关键词不能为空");
 
             /*
                 将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql
@@ -133,9 +156,25 @@ public class SubjectInfoController {
             SubjectInfoBO subjectInfoBO = SubjectInfoDTOConverter.INSTANCE.convertDtoToBo(subjectInfoDTO);
             PageResult<SubjectInfoES> subjectPage = subjectDomainInfoService.getSubjectPageBySearch(subjectInfoBO);
             return Result.OK(subjectPage);
-        }catch (Exception e){
-            log.info("SubjectLabelController.getSubjectPageBySearch.error:{}",e.getMessage(),e);
+        } catch (Exception e) {
+            log.info("SubjectLabelController.getSubjectPageBySearch.error:{}", e.getMessage(), e);
             return Result.FAILED(e.getMessage());
+        }
+    }
+
+    /**
+     * 用户排行榜功能（根据用户出题的数目进行动态排行处理
+     */
+
+    @RequestMapping("/getContributeList")
+    public Result<List<SubjectInfoDTO>> getContributeList() {
+        try {
+            List<SubjectInfoBO> boList = subjectDomainInfoService.getContributeList();
+            List<SubjectInfoDTO> subjectInfoDTOS = SubjectInfoDTOConverter.INSTANCE.convertBoToDtoList(boList);
+            return Result.OK(subjectInfoDTOS);
+        } catch (Exception e) {
+            log.info("SubjectLabelController.getContributeList.error:{}", e.getMessage(), e);
+            return Result.FAILED("返回文章贡献榜单失败！");
         }
     }
 }

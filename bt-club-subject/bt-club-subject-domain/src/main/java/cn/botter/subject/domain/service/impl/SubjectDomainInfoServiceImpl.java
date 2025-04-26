@@ -9,11 +9,16 @@ import cn.botter.subject.domain.handler.subject.SubjectTypeHandlerFactory;
 import cn.botter.subject.domain.service.SubjectDomainInfoService;
 import cn.botter.subject.infra.basic.entity.*;
 import cn.botter.subject.infra.basic.service.*;
+import cn.botter.subject.infra.entity.UserInfo;
+import cn.botter.subject.infra.rpc.UserRpc;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,6 +39,8 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
     private SubjectLabelService subjectLabelService;
     @Resource
     private SubjectESService subjectESService;
+    @Resource
+    private UserRpc userRpc;
     public void add(SubjectInfoBO subjectInfoBO) {
         if (log.isInfoEnabled()) {
             log.info("SubjectDomainInfoServiceImpl.add.bo:{}", JSON.toJSONString(subjectInfoBO));
@@ -61,18 +68,18 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
             });
         });
         subjectMappingService.insertBatch(subjectMappingList);
-        if (type == 4) {
-            //简答题目的插入
-
-            //获得info表的id即subjectId;
-            String subjectAnswer = subjectInfoBO.getSubjectAnswer();
-            SubjectBrief subjectBrief = new SubjectBrief();
-            subjectBrief.setSubjectAnswer(subjectAnswer);
-            subjectBrief.setSubjectId(subjectInfoBO.getId());
-            subjectInfo.setIsDeleted(0);
-            subjectBriefService.add(subjectBrief);
-            return;
-        }
+//        if (type == 4) {
+//            //简答题目的插入
+//
+//            //获得info表的id即subjectId;
+//            String subjectAnswer = subjectInfoBO.getSubjectAnswer();
+//            SubjectBrief subjectBrief = new SubjectBrief();
+//            subjectBrief.setSubjectAnswer(subjectAnswer);
+//            subjectBrief.setSubjectId(subjectInfoBO.getId());
+//            subjectInfo.setIsDeleted(0);
+//            subjectBriefService.add(subjectBrief);
+//            return;
+//        }
             /*
                 实现工厂加策略模式，新建SubjectTypeHandler接口，然后让4种题目类型实现这种接口 让后续的扩展就只需实现接口即可
 
@@ -146,6 +153,24 @@ public class SubjectDomainInfoServiceImpl implements SubjectDomainInfoService {
         subjectInfoES.setPageNo(subjectInfoBO.getPageNo());
         subjectInfoES.setPageSize(subjectInfoBO.getPageSize());
         return subjectESService.querySubjectList(subjectInfoES);
+    }
+
+    @Override
+    public List<SubjectInfoBO> getContributeList() {
+        List<SubjectInfo> result = subjectInfoService.getContributeCount();
+        if (CollectionUtils.isEmpty(result)) {
+            return Collections.emptyList();
+        }
+        List<SubjectInfoBO> boList = new ArrayList<>();
+        result.forEach((subjectInfo) ->{
+            SubjectInfoBO subjectInfoBO = new SubjectInfoBO();
+            subjectInfoBO.setSubjectCount(subjectInfo.getSubjectCount());
+            UserInfo userInfo = userRpc.getUserInfo(subjectInfo.getCreatedBy());
+            subjectInfoBO.setCreateUserAvatar(userInfo.getAvatar());
+            boList.add(subjectInfoBO);
+
+        });
+        return boList;
     }
 
 }

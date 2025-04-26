@@ -13,6 +13,7 @@ import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -122,18 +123,24 @@ public class AuthPermissionController {
      * 获取用户权限
      */
     @RequestMapping("getPermission")
-    public Result<List<String>> getPermission(String username) {
+    public Result<List<String>> getPermission(@RequestParam String userName) {
         try {
             // 昵称校验：非空
-            Preconditions.checkArgument(!StringUtils.isEmpty(username),"用户名不能为空！");
+            System.out.println(userName);
+            Preconditions.checkArgument(!StringUtils.isEmpty(userName),"用户名不能为空！");
             if (log.isInfoEnabled()){
-                log.info("AuthRoleController.getPermission.username:{}", JSON.toJSONString(username));
+                log.info("AuthRoleController.getPermission.userName:{}", JSON.toJSONString(userName));
             }
-            List<String> result = authPermissionDomainService.gerPermission(username);
+            List<String> result = authPermissionDomainService.gerPermission(userName);
             return Result.OK(result);
         } catch (Exception e) {
-            log.info("AuthRoleController.delete.error:{}", e.getMessage());
+            log.info("AuthRoleController.getPermission.error:{}", e.getMessage());
             return Result.FAILED("获取用户权限失败!",e.getMessage());
         }
+    }
+
+    @RequestMapping("test")
+    public String test(String userName) {
+        return userName;
     }
 }

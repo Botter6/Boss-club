@@ -11,7 +11,9 @@ import cn.botter.subject.common.context.LoginContext;
  * @Version: 1.0
  */
 public class LoginUtil {
-
+    public static String getLoginId(){
+        return LoginContext.getLoginId();
+    }
     public static String getLoginId(String key){
         return LoginContext.get(key).toString();
     }
