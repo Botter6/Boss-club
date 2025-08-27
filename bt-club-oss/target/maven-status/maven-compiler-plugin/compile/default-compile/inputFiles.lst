@@ -1,0 +1,13 @@
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\adapter\AliStorageAdapter.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\adapter\MinioStorageAdapter.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\adapter\StorageAdapter.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\config\MinioConfig.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\config\StorageConfig.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\controller\FileController.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\entity\FileInfo.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\entity\Result.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\entity\ResultCodeEnum.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\OssApplication.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\service\FileService.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\cn\botter\oss\util\MinioUtil.java
+C:\Users\Botter\Desktop\bt-club\bo-club\bt-club-oss\src\main\java\test\Test.java

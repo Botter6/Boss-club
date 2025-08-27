@@ -64,7 +64,7 @@ public class AuthPermissionDomainServiceImpl implements AuthPermissionDomainServ
     }
 
     @Override
-    public List<String> gerPermission(String username) {
+    public List<String> getPermission(String username) {
         String buildKey = redisUtil.buildKey(authPermissionPrefix, username);
         String value = redisUtil.get(buildKey);
         if (StringUtils.isBlank(value)){

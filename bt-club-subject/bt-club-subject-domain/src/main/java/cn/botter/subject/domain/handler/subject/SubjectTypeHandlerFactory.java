@@ -23,7 +23,6 @@ public class SubjectTypeHandlerFactory implements InitializingBean {
         SubjectInfoTypeEnum subjectInfoTypeEnum = SubjectInfoTypeEnum.getByCode(subjectType);
         return handlerMap.get(subjectInfoTypeEnum);
     }
-
     @Override
     public void afterPropertiesSet() throws Exception {
         for (SubjectTypeHandler subjectTypeHandler : subjectTypeHandlerList) {

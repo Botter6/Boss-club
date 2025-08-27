@@ -13,7 +13,6 @@ import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -123,7 +122,7 @@ public class AuthPermissionController {
      * 获取用户权限
      */
     @RequestMapping("getPermission")
-    public Result<List<String>> getPermission(@RequestParam String userName) {
+    public Result<List<String>> getPermission(String userName) {
         try {
             // 昵称校验：非空
             System.out.println(userName);
@@ -131,7 +130,7 @@ public class AuthPermissionController {
             if (log.isInfoEnabled()){
                 log.info("AuthRoleController.getPermission.userName:{}", JSON.toJSONString(userName));
             }
-            List<String> result = authPermissionDomainService.gerPermission(userName);
+            List<String> result = authPermissionDomainService.getPermission(userName);
             return Result.OK(result);
         } catch (Exception e) {
             log.info("AuthRoleController.getPermission.error:{}", e.getMessage());

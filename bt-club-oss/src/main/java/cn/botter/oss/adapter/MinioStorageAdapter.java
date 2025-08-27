@@ -32,7 +32,7 @@ public class MinioStorageAdapter implements StorageAdapter {
     }
 
     @Override
-    @SneakyThrows
+    @SneakyThrows  //抛出异常
     public void uploadFile(MultipartFile uploadFile, String bucket, String objectName) {
         minioUtil.createBucket(bucket);
         if (objectName != null) {
@@ -77,5 +77,4 @@ public class MinioStorageAdapter implements StorageAdapter {
     public String getUrl(String bucket, String objectName) {
         return url + "/" + bucket + "/" + objectName;
     }
-
 }

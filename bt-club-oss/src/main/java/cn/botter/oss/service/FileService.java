@@ -14,6 +14,7 @@ import java.util.List;
 public class FileService {
 
     private final StorageAdapter storageAdapter;
+    private final static String BUCKET = "botter";
 
     public FileService(StorageAdapter storageAdapter) {
         this.storageAdapter = storageAdapter;

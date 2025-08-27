@@ -1,0 +1,4 @@
+cn\botter\auth\entity\AuthUserDTO.class
+cn\botter\auth\entity\Result.class
+cn\botter\auth\api\UserFeignService.class
+cn\botter\auth\entity\ResultCodeEnum.class

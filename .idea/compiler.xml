@@ -10,9 +10,11 @@
         <module name="bt-club-auth-infra" />
         <module name="bt-club-oss" />
         <module name="bt-club-auth-common" />
+        <module name="easy-gen-code-spring-boot-starter" />
         <module name="bt-club-auth-application-job" />
         <module name="bt-club-auth-api" />
         <module name="bt-club-WeChat" />
+        <module name="bt-club-gen" />
         <module name="bt-club-auth-domain" />
         <module name="bt-club-subject-domain" />
         <module name="bt-club-auth-starter" />

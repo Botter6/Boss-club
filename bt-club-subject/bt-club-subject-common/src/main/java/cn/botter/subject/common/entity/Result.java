@@ -43,6 +43,14 @@ public class Result<T> {
         result.setData(date);
         return result;
     }
+    public static <T> Result FAILED(T date , String message){
+        Result result = new Result();
+        result.setSuccess(false);
+        result.setCode(ResultCodeEnum.FAILED.getCode());
+        result.setMessage(ResultCodeEnum.FAILED.getDesc());
+        result.setData(date);
+        return result;
+    }
 
     public static <T> Result RESET(Boolean success, Integer code, String message, T data){
         Result result = new Result();

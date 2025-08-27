@@ -28,5 +28,5 @@ public interface AuthPermissionDomainService {
      */
     Boolean delete(AuthPermissionBO authPermissionBO);
 
-    List<String> gerPermission(String username);
+    List<String> getPermission(String username);
 }

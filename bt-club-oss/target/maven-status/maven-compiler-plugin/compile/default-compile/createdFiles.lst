@@ -1,0 +1,13 @@
+cn\botter\oss\adapter\StorageAdapter.class
+cn\botter\oss\entity\FileInfo.class
+cn\botter\oss\OssApplication.class
+cn\botter\oss\entity\ResultCodeEnum.class
+test\Test.class
+cn\botter\oss\entity\Result.class
+cn\botter\oss\service\FileService.class
+cn\botter\oss\adapter\MinioStorageAdapter.class
+cn\botter\oss\adapter\AliStorageAdapter.class
+cn\botter\oss\controller\FileController.class
+cn\botter\oss\config\StorageConfig.class
+cn\botter\oss\util\MinioUtil.class
+cn\botter\oss\config\MinioConfig.class

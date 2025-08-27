@@ -1,0 +1,11 @@
+cn\botter\wechat\handler\WechatMsgFactory.class
+cn\botter\wechat\handler\WeChatMsgHandler.class
+cn\botter\wechat\controller\CallBackController.class
+cn\botter\wechat\redis\RedisUtil.class
+cn\botter\wechat\utils\MessageUtil.class
+cn\botter\wechat\handler\WeChatMsgTypeEnum.class
+cn\botter\wechat\redis\RedisConfig.class
+cn\botter\wechat\handler\ReceiveTextMsgHandler.class
+cn\botter\wechat\WxApplication.class
+cn\botter\wechat\handler\SubscribeMsgHandler.class
+cn\botter\wechat\utils\SHA1.class

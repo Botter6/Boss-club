@@ -13,9 +13,7 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication
 @ComponentScan("cn.botter")
 public class WxApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(WxApplication.class);
     }
-
 }

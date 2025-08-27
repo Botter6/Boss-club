@@ -45,7 +45,7 @@ public class SubjectInfoES extends PageInfo implements Serializable{
     /**
      * 创建时间
      */
-    private String createTime;
+    private Long createTime;
     /**
      * 搜索的关键字
      */

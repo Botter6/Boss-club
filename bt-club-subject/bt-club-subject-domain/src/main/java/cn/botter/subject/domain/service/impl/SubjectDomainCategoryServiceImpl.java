@@ -48,10 +48,8 @@ public class SubjectDomainCategoryServiceImpl implements SubjectDomainCategorySe
     public void add(SubjectCategoryBO subjectCategoryBO) {
         if (log.isInfoEnabled()){
             log.info("SubjectCategoryController.add.bo:{}", JSON.toJSONString(subjectCategoryBO));
-
         }
         SubjectCategory subjectCategory = SubjectCategoryConverter.INSTANCE.convertBoToCategory(subjectCategoryBO);
-        System.out.println(subjectCategory);
         subjectCategory.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
         SubjectCategory category = subjectCategoryService.insert(subjectCategory);
     }
@@ -125,7 +123,9 @@ public class SubjectDomainCategoryServiceImpl implements SubjectDomainCategorySe
 //        return getSubjectCategoryBOS(subjectCategoryBOS);
 
         //使用CompletableFuture实现多线程的开发
-        Stream<CompletableFuture<Map<Integer, List<SubjectLabelBO>>>> completableFutureStream = subjectCategoryBOS.stream().map(category ->
+        Stream<CompletableFuture<Map<Integer, List<SubjectLabelBO>>>> completableFutureStream = subjectCategoryBOS
+                .stream()
+                .map(category ->
                 CompletableFuture.supplyAsync(() -> getSubjectLabelBOList(category), threadPoolExecutor));
         Map<Integer, List<SubjectLabelBO>> map = new HashMap<>();
         completableFutureStream.forEach(future -> {
@@ -149,7 +149,7 @@ public class SubjectDomainCategoryServiceImpl implements SubjectDomainCategorySe
 
     private List<SubjectCategoryBO> getSubjectCategoryBOSByFutureTask(List<SubjectCategoryBO> subjectCategoryBOS)
                                     throws InterruptedException, ExecutionException {
-        //使用FutureTask实现多并发
+        //使用FutureTask实现多线程
         List<FutureTask<Map<Integer , List<SubjectLabelBO>>>> futureTaskList = new LinkedList<>(); //将任务同意处理后，做遍历
         subjectCategoryBOS.forEach(category -> {
             FutureTask<Map<Integer , List<SubjectLabelBO>>> futureTask = new FutureTask<>(()->getSubjectLabelBOList(category));

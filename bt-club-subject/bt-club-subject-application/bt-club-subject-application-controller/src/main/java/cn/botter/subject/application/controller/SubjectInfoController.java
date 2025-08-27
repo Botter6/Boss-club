@@ -44,6 +44,7 @@ public class SubjectInfoController {
                 log.info("SubjectInfoController.add.dto:{}", JSON.toJSONString(subjectInfoDTO));
 
             }
+//            这个接口是有一定缺陷的，比如一个大的分类要存在，然后小分类也要存在，然后是标签也要存在
             Preconditions.checkNotNull(subjectInfoDTO.getSubjectName(), "题目名称不能为空");
             Preconditions.checkNotNull(subjectInfoDTO.getSubjectDifficult(), "题目难度不能为空");
             Preconditions.checkNotNull(subjectInfoDTO.getSubjectType(), "题目类型不能为空");
@@ -54,11 +55,8 @@ public class SubjectInfoController {
             /*
                 将传入的形参转换为BO类型，我们再用这个BO去调用infra层的sql
              */
-
             SubjectInfoBO subjectInfoBO = SubjectInfoDTOConverter.INSTANCE.convertDtoToBo(subjectInfoDTO);
-
             List<SubjectAnswerListDTO> optionList = subjectInfoDTO.getOptionList(); //将optionList转化为BO
-
             List<SubjectAnswerBO> subjectAnswerBOList = SubjectAnswerListDTOConverter.INSTANCE.convertDtoToBoList(optionList);
             subjectInfoBO.setOptionList(subjectAnswerBOList);
             subjectInfoBO.setIsDeleted(IsDeletedEnum.UN_DELETED.getCode());
@@ -131,7 +129,7 @@ public class SubjectInfoController {
             return Result.OK(res);
 
         } catch (Exception e) {
-            log.info("SubjectLabelController.getSubjectPage.error:{}", e.getMessage(), e);
+            log.info("SubjectLabelController.querySubjectInfo.error:{}", e.getMessage(), e);
             return Result.FAILED(e.getMessage());
         }
     }
